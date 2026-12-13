@@ -49,7 +49,7 @@ DEFAULT_TAGLINE = ("Every recipe found online, tested in my kitchen, improved fo
 DEFAULT_BYLINE = "Curated and improved by Klaus Barkhausen"
 
 # Parts every recipe should have so the book looks consistent (see templates/recipe-template.html).
-REQUIRED_PARTS = ["recipe-header", "recipe-photo", "meta", "recipe-body", "ingredients", "steps", "nutrition"]
+REQUIRED_PARTS = ["recipe-header", "summary", "recipe-photo", "meta", "recipe-body", "ingredients", "steps", "nutrition"]
 
 BADGE_LABEL ={"new": "★ New", "updated": "↻ Updated"}
 
@@ -196,8 +196,41 @@ def add_badge_to_article(article, status: str | None, changed: dt.datetime | Non
     return str(article)
 
 
+# Things nobody needs to check for before cooking.
+NOT_ON_CHECKLIST = {"Water", "Ice"}
+
+
+def have_ready_items(ingredients: list[str], catalog) -> list[str]:
+    """The items a reader needs on hand for one recipe, without amounts, in recipe order."""
+    items: list[str] = []
+    for line in ingredients:
+        matches = match_ingredient(line, catalog) or [(clean_ingredient(line), "Other")]
+        for item, _aisle in matches:
+            name = re.sub(r"\s*\(.*?\)", "", item).strip()
+            if item in NOT_ON_CHECKLIST or name in NOT_ON_CHECKLIST or name in items:
+                continue
+            items.append(name)
+    return items
+
+
+def add_have_ready(article, items: list[str]) -> None:
+    """Insert the "Before you start" checklist right after the recipe header (title + description)."""
+    if not items:
+        return
+    rows = "".join(f"<li>{html.escape(i)}</li>" for i in items)
+    frag = BeautifulSoup(
+        '<section class="have-ready"><h2>Before you start, check you have</h2>'
+        f"<ul>{rows}</ul></section>", "html.parser")
+    header = article.find(class_="recipe-header")
+    if header is not None:
+        header.insert_after(frag)
+    else:
+        article.insert(0, frag)
+
+
 def collect(now: dt.datetime, recent_days: int, use_git: bool) -> list[tuple[str, list[Recipe]]]:
     cutoff = now - dt.timedelta(days=recent_days)
+    catalog = load_shopping_catalog()
     chapters = []
     for tdir in topic_dirs(RECIPES_DIR):
         files = sorted(tdir.glob("*.html"))
@@ -210,6 +243,7 @@ def collect(now: dt.datetime, recent_days: int, use_git: bool) -> list[tuple[str
             title, article = load_recipe(f, anchor)
             ingredients = [li.get_text(" ", strip=True)
                            for sec in article.find_all(class_="ingredients") for li in sec.find_all("li")]
+            add_have_ready(article, have_ready_items(ingredients, catalog))
             added, modified = git_dates(f, now) if use_git else (None, None)
             status = None
             if added and added >= cutoff:

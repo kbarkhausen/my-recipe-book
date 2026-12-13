@@ -36,7 +36,8 @@ Every recipe uses the same layout, in the PDF and when opened in a browser:
 
 | Part | Required | Looks like |
 |---|---|---|
-| `recipe-header` | yes | Title, badge if new/updated, one-line description |
+| `recipe-header` | yes | Title, badge if new/updated, and a short `summary`: the expected result, why it tastes good and why it's healthy |
+| *Before you start* | automatic | The build adds a checkable list of everything needed (no amounts) right after the header, from the ingredients and `shopping-items.txt` |
 | `recipe-photo` | yes | Full-width photo |
 | `meta` | yes | Quick-facts strip (Serves, Prep, Cook, Yield...) |
 | `recipe-body` › `ingredients` + `steps` | yes | Ingredients checklist on the left, numbered preparation steps on the right |
