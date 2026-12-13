@@ -22,6 +22,7 @@ Sweet potatoes | Produce | sweet potato, sweet potatoes
 Onions | Produce | onion, onions
 Garlic | Produce | garlic
 Red bell peppers | Produce | red bell pepper, bell pepper
+Mixed peppers | Produce | mixed peppers
 Avocados | Produce | avocado, avocados
 Fresh cilantro | Produce | cilantro
 Fresh mint | Produce | mint
@@ -43,11 +44,13 @@ Light cream cheese | Dairy & eggs | light cream cheese, cream cheese
 Feta cheese | Dairy & eggs | feta cheese, feta
 Camembert | Dairy & eggs | camembert
 Parmesan | Dairy & eggs | parmesan
+Cheddar cheese | Dairy & eggs | cheddar cheese, cheddar
 Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
 
 # Meat & fish
 Ground bison | Meat & fish | ground bison, bison
 Bacon | Meat & fish | bacon
+Chicken thighs (boneless) | Meat & fish | chicken thighs
 Prosciutto crudo | Meat & fish | prosciutto crudo, prosciutto
 Boneless, skinless chicken breast | Meat & fish | chicken breast
 
@@ -59,6 +62,8 @@ Maca powder | Protein & supplements | maca
 # Canned & jarred
 Light coconut milk (13.5 oz cans) | Canned & jarred | coconut milk
 Fire-roasted diced tomatoes (15 oz cans) | Canned & jarred | fire-roasted tomatoes, diced tomatoes
+Chopped tomatoes (cans) | Canned & jarred | chopped tomatoes
+Red kidney beans (cans) | Canned & jarred | red kidney beans, kidney beans
 Tomato sauce (15 oz cans) | Canned & jarred | tomato sauce
 Vegetarian refried beans (16 oz tin) | Canned & jarred | vegetarian refried beans, refried beans
 Chickpeas (cans) | Canned & jarred | chickpeas
@@ -73,6 +78,7 @@ Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 # Grains & baking
 Steel cut oats | Grains & baking | steel cut oats
 Oat flour | Grains & baking | oat flour
+Rice | Grains & baking | raw rice, rice
 Sourdough bread | Grains & baking | sourdough bread, sourdough
 Almond flour | Grains & baking | almond flour
 Honey | Grains & baking | honey
@@ -90,7 +96,7 @@ Instant espresso powder | Grains & baking | instant espresso, espresso powder, e
 
 # Spices & seasonings
 Sea salt | Spices & seasonings | salt, sea salt, fine sea salt
-Black pepper | Spices & seasonings | black pepper
+Black pepper | Spices & seasonings | black pepper, pepper
 Ground cinnamon (Ceylon) | Spices & seasonings | cinnamon, ground cinnamon, ceylon cinnamon, vietnamese cinnamon powder
 Cinnamon sticks | Spices & seasonings | ceylon cinnamon stick, cinnamon stick, cinnamon sticks
 Ground cloves | Spices & seasonings | ground cloves, cloves
@@ -101,6 +107,7 @@ Ground ginger | Spices & seasonings | ginger powder, ginger
 Chili powder | Spices & seasonings | chili powder
 Cayenne pepper | Spices & seasonings | cayenne
 Smoked paprika | Spices & seasonings | smoked paprika
+Paprika | Spices & seasonings | paprika
 Garlic powder | Spices & seasonings | garlic powder
 Onion powder | Spices & seasonings | onion powder
 Chili flakes | Spices & seasonings | chili flakes, red pepper flakes
