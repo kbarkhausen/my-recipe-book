@@ -340,3 +340,12 @@ section.intro .signature::before { content: "\2014\00a0"; }
 .recipe .variation > h2 { font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif; font-size: 15pt; letter-spacing: 0; text-transform: none; color: #2b2b2b; }
 .recipe .variation-intro { font-style: italic; color: #5c5c5c; margin: -2pt 0 10pt; }
 .recipe .variation-result { font-size: 10pt; background: #f6f1e7; border-radius: 4pt; padding: 5pt 8pt; margin: 4pt 0 0; }
+
+/* Standard nutrition panel at the end of every recipe */
+.recipe .nutrition .serving { font-size: 10pt; margin: 0 0 5pt; }
+.recipe table.nutrition-facts { font-size: 9.5pt; }
+.recipe table.nutrition-facts td { font-weight: bold; white-space: nowrap; }
+.recipe table.nutrition-facts th { font-weight: normal; }
+.recipe table.nutrition-facts thead th { font-weight: bold; text-transform: uppercase; letter-spacing: 0.8px; font-size: 7.5pt; }
+.recipe table.nutrition-facts th.micro { border-left: 1pt solid #e3d7c6; padding-left: 10pt; }
+.recipe table.nutrition-facts td.dv { color: #2f6b2a; font-weight: normal; text-align: right; }

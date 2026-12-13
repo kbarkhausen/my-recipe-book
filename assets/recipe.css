@@ -145,3 +145,10 @@ body {
 .recipe .variation > h2 { font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif; font-size: 1.4rem; letter-spacing: 0; text-transform: none; color: #2b2b2b; }
 .recipe .variation-intro { font-style: italic; color: #5c5c5c; margin: 0 0 1rem; }
 .recipe .variation-result { background: #f6f1e7; border-radius: 6px; padding: 0.6rem 0.8rem; }
+
+.recipe .nutrition .serving { margin: 0 0 0.5rem; }
+.recipe table.nutrition-facts td { font-weight: bold; white-space: nowrap; }
+.recipe table.nutrition-facts th { font-weight: normal; }
+.recipe table.nutrition-facts thead th { font-weight: bold; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; }
+.recipe table.nutrition-facts th.micro { border-left: 1px solid #e3d7c6; padding-left: 1rem; }
+.recipe table.nutrition-facts td.dv { color: #2f6b2a; font-weight: normal; text-align: right; }

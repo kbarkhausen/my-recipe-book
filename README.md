@@ -41,7 +41,7 @@ Every recipe uses the same layout, in the PDF and when opened in a browser:
 | `meta` | yes | Quick-facts strip (Serves, Prep, Cook, Yield...) |
 | `recipe-body` › `ingredients` + `steps` | yes | Ingredients checklist on the left, numbered preparation steps on the right |
 | `tips` | no | Green card for tips, variations, consistency fixes |
-| `nutrition` | no | Nutrition table |
+| `nutrition` | yes | Last section: estimated macros and key micronutrients for one typical serving |
 | `storage` | no | Blue card; `<p class="important">` inside it is a red safety callout |
 | `notes` | no | Orange card for background and sources |
 | `variation` | no | A second version of the recipe (e.g. higher-protein), with its own `recipe-body` |

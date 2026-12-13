@@ -9,7 +9,7 @@
        2. Put the photo in that folder's images/ subfolder (landscape works best).
        3. Fill in the parts below. Keep the class names as they are: they drive the layout
           in both the PDF and the browser, so every recipe looks the same.
-       4. Delete any optional section you don't need (nutrition, storage, notes).
+       4. Delete any optional section you don't need (storage, notes).
        5. Put tips, adjustments and optional extras into the step where they apply,
           so the reader only has one set of instructions to follow. -->
   <link rel="stylesheet" href="../../assets/recipe.css">
@@ -64,23 +64,6 @@
       </section>
     </div>
 
-    <!-- OPTIONAL: nutrition table -->
-    <section class="nutrition">
-      <h2>Estimated Nutritional Information</h2>
-      <table>
-        <thead>
-          <tr><th></th><th>Per serving</th><th>Whole recipe</th></tr>
-        </thead>
-        <tbody>
-          <tr><th>Calories</th><td>~0 kcal</td><td>~0 kcal</td></tr>
-          <tr><th>Protein</th><td>~0 g</td><td>~0 g</td></tr>
-          <tr><th>Carbohydrates</th><td>~0 g</td><td>~0 g</td></tr>
-          <tr><th>Fat</th><td>~0 g</td><td>~0 g</td></tr>
-        </tbody>
-      </table>
-      <p class="fine-print">Nutritional values are approximate.</p>
-    </section>
-
     <!-- OPTIONAL: storage (blue card). The "important" box is for food-safety warnings. -->
     <section class="storage">
       <h2>Storage</h2>
@@ -96,6 +79,27 @@
       <ul>
         <li>Anything else worth knowing.</li>
       </ul>
+    </section>
+    <!-- REQUIRED: nutrition per serving, always the last section. Use a typical single
+         serving for the dish, list the main macros, and 4-6 micronutrients that stand out
+         (with % Daily Value). Mark everything as estimates. -->
+    <section class="nutrition">
+      <h2>Nutrition per Serving (estimated)</h2>
+      <p class="serving"><strong>Serving:</strong> 1 bowl (about 1 cup, 1/8 of the recipe)</p>
+      <table class="nutrition-facts">
+        <thead>
+          <tr><th colspan="2">Macronutrients</th><th class="micro" colspan="3">Micronutrients <small>(% Daily Value)</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Calories</th><td>~0 kcal</td><th class="micro">Potassium</th><td>~0 mg</td><td class="dv">0%</td></tr>
+          <tr><th>Protein</th><td>~0 g</td><th class="micro">Calcium</th><td>~0 mg</td><td class="dv">0%</td></tr>
+          <tr><th>Carbohydrates</th><td>~0 g</td><th class="micro">Iron</th><td>~0 mg</td><td class="dv">0%</td></tr>
+          <tr><th>Fiber</th><td>~0 g</td><th class="micro">Magnesium</th><td>~0 mg</td><td class="dv">0%</td></tr>
+          <tr><th>Sugars</th><td>~0 g (0 g added)</td><th class="micro">Sodium</th><td>~0 mg</td><td class="dv">0%</td></tr>
+          <tr><th>Fat</th><td>~0 g</td><th></th><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="fine-print">Estimates based on typical ingredient values.</p>
     </section>
   </article>
 </body>

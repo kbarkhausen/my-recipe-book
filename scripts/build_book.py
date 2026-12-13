@@ -49,7 +49,7 @@ DEFAULT_TAGLINE = ("Every recipe found online, tested in my kitchen, improved fo
 DEFAULT_BYLINE = "Curated and improved by Klaus Barkhausen"
 
 # Parts every recipe should have so the book looks consistent (see templates/recipe-template.html).
-REQUIRED_PARTS = ["recipe-header", "recipe-photo", "meta", "recipe-body", "ingredients", "steps"]
+REQUIRED_PARTS = ["recipe-header", "recipe-photo", "meta", "recipe-body", "ingredients", "steps", "nutrition"]
 
 BADGE_LABEL ={"new": "★ New", "updated": "↻ Updated"}
 
