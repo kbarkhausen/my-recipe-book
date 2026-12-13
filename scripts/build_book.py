@@ -124,6 +124,11 @@ def git_dates(path: Path, now: dt.datetime) -> tuple[dt.datetime | None, dt.date
 
 # --------------------------------------------------------------------------- recipes
 
+def recipe_anchor(path: Path) -> str:
+    """The id a recipe's page gets in the book, e.g. "snacks--high-protein-peanut-butter"."""
+    return f"{slugify(path.parent.name)}--{slugify(path.stem)}"
+
+
 def load_recipe(path: Path, anchor: str) -> tuple[str, BeautifulSoup]:
     """Return (title, article element) for a recipe file, with image paths made absolute."""
     soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
@@ -152,6 +157,18 @@ def load_recipe(path: Path, anchor: str) -> tuple[str, BeautifulSoup]:
             if not target.exists():
                 print(f"  warning: {path.relative_to(ROOT)} references missing image {src}", file=sys.stderr)
             img["src"] = target.as_uri()
+    # Links to another recipe file (e.g. ../snacks/high-protein-peanut-butter.html) become
+    # links to that recipe's page inside the book.
+    for a in article.find_all("a", href=True):
+        href = a["href"]
+        if re.match(r"^[a-z]+:|^#", href) or not href.split("#")[0].endswith(".html"):
+            continue
+        target = (path.parent / href.split("#")[0]).resolve()
+        if target.exists() and RECIPES_DIR.resolve() in target.parents:
+            a["href"] = f"#{recipe_anchor(target)}"
+            a["class"] = a.get("class", []) + ["recipe-link"]
+        else:
+            print(f"  warning: {path.relative_to(ROOT)} links to missing recipe {href}", file=sys.stderr)
     for tag in article.find_all(["script", "link", "style"]):
         tag.decompose()
     return title, article
@@ -189,7 +206,7 @@ def collect(now: dt.datetime, recent_days: int, use_git: bool) -> list[tuple[str
         name = topic_title(tdir.name)
         recipes = []
         for f in files:
-            anchor = f"{slugify(tdir.name)}--{slugify(f.stem)}"
+            anchor = recipe_anchor(f)
             title, article = load_recipe(f, anchor)
             ingredients = [li.get_text(" ", strip=True)
                            for sec in article.find_all(class_="ingredients") for li in sec.find_all("li")]

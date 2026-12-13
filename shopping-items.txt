@@ -20,6 +20,8 @@ Garlic | Produce | garlic
 Red bell peppers | Produce | red bell pepper, bell pepper
 Avocados | Produce | avocado, avocados
 Fresh cilantro | Produce | cilantro
+Fresh mint | Produce | mint
+Fresh ginger | Produce | slices of ginger, fresh ginger
 Salad greens | Produce | fresh salad, salad
 Squash (butternut or summer) | Produce | squash
 
@@ -49,6 +51,7 @@ Low-sodium beef or chicken broth | Canned & jarred | broth
 Apple cider vinegar | Canned & jarred | apple cider vinegar
 Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
 Basil pesto | Canned & jarred | pesto
+Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 
 # Grains & baking
 Steel cut oats | Grains & baking | steel cut oats
@@ -70,6 +73,7 @@ Sea salt | Spices & seasonings | salt, sea salt, fine sea salt
 Black pepper | Spices & seasonings | black pepper
 Ground cinnamon (Ceylon) | Spices & seasonings | cinnamon, ground cinnamon, ceylon cinnamon, vietnamese cinnamon powder
 Cinnamon sticks | Spices & seasonings | cinnamon stick, cinnamon sticks
+Ground cloves | Spices & seasonings | ground cloves, cloves
 Ground nutmeg | Spices & seasonings | nutmeg
 Ground cardamom | Spices & seasonings | cardamom
 Turmeric powder | Spices & seasonings | turmeric
@@ -87,4 +91,6 @@ Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes, coconut
 
 # Never on the list
 Water | skip | water
+Ice | skip | ice for serving, ice
 Seasonings of choice | skip | seasonings of choice
+High Protein Peanut Butter (made from the recipe in this book) | skip | high protein peanut butter

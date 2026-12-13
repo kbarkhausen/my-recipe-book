@@ -314,6 +314,10 @@ section.intro .signature::before { content: "\2014\00a0"; }
 .recipe .important strong { color: #b03024; }
 
 .recipe .ingredients .ingredient-note { font-size: 8.5pt; font-style: italic; color: #5b4a3a; margin: 6pt 0 0; }
+/* Link from one recipe to another: shows the page number in print */
+.recipe a.recipe-link { color: #7a3e1d; font-weight: bold; text-decoration: none; }
+.recipe a.recipe-link::after { content: " (page " target-counter(attr(href), page) ")"; font-weight: normal; }
+
 /* Ingredient groups ("Dry ingredients", "Optional") and sub-lists inside a step */
 .recipe .ingredients h3 {
   font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif;
