@@ -13,6 +13,7 @@
 
 # Produce
 Bananas | Produce | banana, bananas
+Fresh pineapple | Produce | pineapple chunks, pineapple
 Navel oranges | Produce | navel oranges, oranges, orange
 Lemons (or lemon juice) | Produce | lemon juice, lemon, lemons
 Sweet potatoes | Produce | sweet potato, sweet potatoes
@@ -75,7 +76,7 @@ Instant espresso powder | Grains & baking | instant espresso, espresso powder, e
 Sea salt | Spices & seasonings | salt, sea salt, fine sea salt
 Black pepper | Spices & seasonings | black pepper
 Ground cinnamon (Ceylon) | Spices & seasonings | cinnamon, ground cinnamon, ceylon cinnamon, vietnamese cinnamon powder
-Cinnamon sticks | Spices & seasonings | cinnamon stick, cinnamon sticks
+Cinnamon sticks | Spices & seasonings | ceylon cinnamon stick, cinnamon stick, cinnamon sticks
 Ground cloves | Spices & seasonings | ground cloves, cloves
 Ground nutmeg | Spices & seasonings | nutmeg
 Ground cardamom | Spices & seasonings | cardamom
@@ -89,6 +90,7 @@ Dried oregano | Spices & seasonings | oregano
 
 # Nuts, seeds & dried fruit
 Almonds | Nuts, seeds & dried fruit | almonds, almond
+Chia seeds | Nuts, seeds & dried fruit | chia seeds, chia
 Walnuts | Nuts, seeds & dried fruit | walnuts
 Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes, coconut shavings
 
