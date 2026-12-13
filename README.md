@@ -97,6 +97,8 @@ Actions › Variables) and add the matching **secrets**:
 |---|---|---|
 | `sftp` | You can SSH into the web server | `DEPLOY_SSH_HOST`, `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY` (private key), `DEPLOY_REMOTE_PATH`, optional `DEPLOY_SSH_PORT` |
 | `ftp` | Shared hosting with FTP only | `DEPLOY_FTP_HOST`, `DEPLOY_FTP_USER`, `DEPLOY_FTP_PASSWORD`, `DEPLOY_REMOTE_PATH` |
+| `site-repo` | Your site (Cloudflare Pages, GitHub Pages, Netlify…) is built from a GitHub repo: the PDF is committed into that repo at `DEPLOY_REMOTE_PATH` and the host redeploys | secret `DEPLOY_SITE_TOKEN` (fine-grained token, Contents: read and write on that repo), optional `DEPLOY_REMOTE_PATH` (default `public/assets/My Recipe Book.pdf`), variable `DEPLOY_SITE_REPO` (`owner/name`), optional variable `DEPLOY_SITE_BRANCH` |
+| `cloudflare-pages` | Site is on Cloudflare: the book gets its own Pages site at `https://<project>.pages.dev/recipe-book.pdf` | `CLOUDFLARE_API_TOKEN` (permission *Cloudflare Pages: Edit*), `CLOUDFLARE_ACCOUNT_ID`; optional variable `CLOUDFLARE_PAGES_PROJECT` (default `barkhausen-recipe-book`) |
 | `github-pages` | Site is built from another GitHub repo | `DEPLOY_PAGES_REPO` (`owner/name`), `DEPLOY_PAGES_TOKEN` (fine-grained token, Contents: write), `DEPLOY_REMOTE_PATH`, optional `DEPLOY_PAGES_BRANCH` |
 
 `DEPLOY_REMOTE_PATH` is the full destination including the file name, e.g.
