@@ -20,6 +20,8 @@ Garlic | Produce | garlic
 Red bell peppers | Produce | red bell pepper, bell pepper
 Avocados | Produce | avocado, avocados
 Fresh cilantro | Produce | cilantro
+Salad greens | Produce | fresh salad, salad
+Squash (butternut or summer) | Produce | squash
 
 # Dairy, eggs & milk alternatives
 Eggs | Dairy & eggs | egg, eggs
@@ -27,9 +29,11 @@ Liquid egg whites (pasteurized) | Dairy & eggs | egg whites, egg white, liquid e
 Nonfat plain Greek yogurt | Dairy & eggs | greek yogurt
 Low-fat cottage cheese | Dairy & eggs | cottage cheese
 Unsweetened almond milk | Dairy & eggs | almond milk
+Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
 
 # Meat & fish
 Ground bison | Meat & fish | ground bison, bison
+Bacon | Meat & fish | bacon
 
 # Protein & supplements
 Vanilla protein powder (whey) | Protein & supplements | vanilla protein powder, whey protein, vanilla whey protein powder, vanilla whey protein isolate, whey/casein blend, whey isolate, protein powder
@@ -44,6 +48,7 @@ Black beans (15 oz cans) | Canned & jarred | black beans
 Low-sodium beef or chicken broth | Canned & jarred | broth
 Apple cider vinegar | Canned & jarred | apple cider vinegar
 Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
+Basil pesto | Canned & jarred | pesto
 
 # Grains & baking
 Steel cut oats | Grains & baking | steel cut oats
@@ -82,3 +87,4 @@ Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes, coconut
 
 # Never on the list
 Water | skip | water
+Seasonings of choice | skip | seasonings of choice

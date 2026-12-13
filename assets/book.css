@@ -313,6 +313,7 @@ section.intro .signature::before { content: "\2014\00a0"; }
 }
 .recipe .important strong { color: #b03024; }
 
+.recipe .ingredients .ingredient-note { font-size: 8.5pt; font-style: italic; color: #5b4a3a; margin: 6pt 0 0; }
 /* Ingredient groups ("Dry ingredients", "Optional") and sub-lists inside a step */
 .recipe .ingredients h3 {
   font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif;
