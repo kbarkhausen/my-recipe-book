@@ -1,0 +1,133 @@
+# Shopping list catalog
+#
+# The book's shopping list is built from every recipe's ingredient list. This file tells the
+# build which shopping item an ingredient line refers to, and which aisle it belongs in.
+#
+# Format:  Item name | Aisle | words that identify it in an ingredient line (comma separated)
+# - Matching ignores upper/lower case; longer phrases win over shorter ones, so
+#   "vanilla bean" is matched before "vanilla".
+# - Use the aisle "skip" for things you never need to buy (like water).
+# - If a new recipe uses something not listed here, the build still works: the item shows up
+#   under "Other" and the build prints a warning. Add a line here to file it properly.
+# - Items used in 2 or more recipes go on the "Everyday" list; the rest go on "Occasional".
+
+# Produce
+Bananas | Produce | banana, bananas
+Blueberries | Produce | blueberries, blueberry
+Fresh berries (mixed) | Produce | fresh berries, berries
+Raspberries | Produce | raspberries, raspberry
+Fresh pineapple | Produce | pineapple chunks, pineapple
+Navel oranges | Produce | navel oranges, oranges, orange
+Lemons (or lemon juice) | Produce | lemon juice, lemon, lemons
+Sweet potatoes | Produce | sweet potato, sweet potatoes
+Onions | Produce | onion, onions
+Garlic | Produce | garlic
+Red bell peppers | Produce | red bell pepper, bell pepper
+Mixed peppers | Produce | mixed peppers
+Avocados | Produce | avocado, avocados
+Fresh cilantro | Produce | cilantro
+Fresh mint | Produce | mint
+Fresh ginger | Produce | slices of ginger, fresh ginger
+Fresh spinach | Produce | fresh spinach, spinach
+Spring onions | Produce | spring onions, spring onion, green onions, scallions
+Fresh figs | Produce | fresh figs, figs
+Rocket (arugula) | Produce | rocket, arugula
+Salad greens | Produce | fresh salad, salad
+Squash (butternut or summer) | Produce | squash
+
+# Dairy, eggs & milk alternatives
+Eggs | Dairy & eggs | egg, eggs
+Liquid egg whites (pasteurized) | Dairy & eggs | egg whites, egg white, liquid egg whites
+Nonfat plain Greek yogurt | Dairy & eggs | greek yogurt
+Low-fat cottage cheese | Dairy & eggs | cottage cheese
+Unsweetened almond milk | Dairy & eggs | almond milk
+Light cream cheese | Dairy & eggs | light cream cheese, cream cheese
+Feta cheese | Dairy & eggs | feta cheese, feta
+Camembert | Dairy & eggs | camembert
+Parmesan | Dairy & eggs | parmesan
+Cheddar cheese | Dairy & eggs | cheddar cheese, cheddar
+Light mozzarella (shredded) | Dairy & eggs | light mozzarella, mozzarella
+Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
+
+# Meat & fish
+Ground bison | Meat & fish | ground bison, bison
+Bacon | Meat & fish | bacon
+Lean ground beef | Meat & fish | lean ground beef, ground beef
+Chicken thighs (boneless) | Meat & fish | chicken thighs
+Prosciutto crudo | Meat & fish | prosciutto crudo, prosciutto
+Boneless, skinless chicken breast | Meat & fish | chicken breast
+
+# Protein & supplements
+Vanilla protein powder (whey) | Protein & supplements | vanilla protein powder, whey protein, vanilla whey protein powder, vanilla whey protein isolate, whey/casein blend, whey isolate, protein powder
+PB2 powdered peanut butter | Protein & supplements | pb2, powdered peanut butter
+Maca powder | Protein & supplements | maca
+
+# Canned & jarred
+Light coconut milk (13.5 oz cans) | Canned & jarred | coconut milk
+Fire-roasted diced tomatoes (15 oz cans) | Canned & jarred | fire-roasted tomatoes, diced tomatoes
+Chopped tomatoes (cans) | Canned & jarred | chopped tomatoes
+Red kidney beans (cans) | Canned & jarred | red kidney beans, kidney beans
+Tomato sauce (15 oz cans) | Canned & jarred | tomato sauce
+Vegetarian refried beans (16 oz tin) | Canned & jarred | vegetarian refried beans, refried beans
+Chickpeas (cans) | Canned & jarred | chickpeas
+Black beans (15 oz cans) | Canned & jarred | black beans
+Low-sodium beef or chicken broth | Canned & jarred | chicken broth, broth
+Dill pickles | Canned & jarred | diced pickles, pickles
+Apple cider vinegar | Canned & jarred | apple cider vinegar
+Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
+Cooking spray | Canned & jarred | cooking spray
+Basil pesto | Canned & jarred | pesto
+Sparkling water or club soda | Canned & jarred | sparkling water, club soda
+
+# Grains & baking
+Steel cut oats | Grains & baking | steel cut oats
+Oat flour | Grains & baking | oat flour
+Rice paper sheets | Grains & baking | rice paper sheets, rice paper
+Rice | Grains & baking | raw rice, rice
+Sourdough bread | Grains & baking | sourdough bread, sourdough
+Almond flour | Grains & baking | almond flour
+Honey | Grains & baking | honey
+Monk fruit sweetener | Grains & baking | monk fruit, monk fruit sweetener, zero-calorie sweetener, liquid or powdered sweetener
+Vanilla extract | Grains & baking | vanilla extract, pure vanilla extract, vanilla
+Vanilla beans | Grains & baking | vanilla bean
+Baking soda | Grains & baking | baking soda
+Baking powder | Grains & baking | baking powder
+Arrowroot powder | Grains & baking | arrowroot powder, arrowroot
+Dutch-process cocoa | Grains & baking | cocoa
+Dark chocolate (chips or a bar) | Grains & baking | dark chocolate chips, chocolate chips, dark chocolate shavings, dark chocolate
+Guar gum | Grains & baking | guar gum
+Unflavored gelatin | Grains & baking | gelatin
+Instant espresso powder | Grains & baking | instant espresso, espresso powder, espresso
+
+# Spices & seasonings
+Sea salt | Spices & seasonings | salt, sea salt, fine sea salt
+Black pepper | Spices & seasonings | black pepper, pepper
+Ground cinnamon (Ceylon) | Spices & seasonings | cinnamon, ground cinnamon, ceylon cinnamon, vietnamese cinnamon powder
+Cinnamon sticks | Spices & seasonings | ceylon cinnamon stick, cinnamon stick, cinnamon sticks
+Ground cloves | Spices & seasonings | ground cloves, cloves
+Ground nutmeg | Spices & seasonings | nutmeg
+Ground cardamom | Spices & seasonings | cardamom
+Turmeric powder | Spices & seasonings | turmeric
+Ground ginger | Spices & seasonings | ginger powder, ginger
+Chili powder | Spices & seasonings | chili powder
+Cayenne pepper | Spices & seasonings | cayenne
+Smoked paprika | Spices & seasonings | smoked paprika
+Paprika | Spices & seasonings | paprika
+Garlic powder | Spices & seasonings | garlic powder
+Onion powder | Spices & seasonings | onion powder
+Chili flakes | Spices & seasonings | chili flakes, red pepper flakes
+Ground cumin | Spices & seasonings | cumin
+Dried oregano | Spices & seasonings | oregano
+
+# Nuts, seeds & dried fruit
+Almonds | Nuts, seeds & dried fruit | almonds, almond
+Chia seeds | Nuts, seeds & dried fruit | chia seeds, chia
+Sesame seeds | Nuts, seeds & dried fruit | sesame seeds
+Walnuts | Nuts, seeds & dried fruit | walnuts
+Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes, coconut shavings
+
+# Never on the list
+Water | skip | water
+Ice | skip | ice for serving, ice
+Seasonings of choice | skip | seasonings of choice
+High Protein Peanut Butter (made from the recipe in this book) | skip | high protein peanut butter

@@ -36,12 +36,13 @@ Every recipe uses the same layout, in the PDF and when opened in a browser:
 
 | Part | Required | Looks like |
 |---|---|---|
-| `recipe-header` | yes | Title, badge if new/updated, one-line description |
+| `recipe-header` | yes | Title, badge if new/updated, and a short `summary`: the expected result, why it tastes good and why it's healthy |
+| *Before you start* | automatic | The build adds a checkable list of everything needed (no amounts) right after the header, from the ingredients and `shopping-items.txt` |
 | `recipe-photo` | yes | Full-width photo |
 | `meta` | yes | Quick-facts strip (Serves, Prep, Cook, Yield...) |
 | `recipe-body` › `ingredients` + `steps` | yes | Ingredients checklist on the left, numbered preparation steps on the right |
 | `tips` | no | Green card for tips, variations, consistency fixes |
-| `nutrition` | no | Nutrition table |
+| `nutrition` | yes | Last section: estimated macros and key micronutrients for one typical serving |
 | `storage` | no | Blue card; `<p class="important">` inside it is a red safety callout |
 | `notes` | no | Orange card for background and sources |
 | `variation` | no | A second version of the recipe (e.g. higher-protein), with its own `recipe-body` |
@@ -54,6 +55,11 @@ The build warns (shown on the Actions run) if a recipe is missing a required par
 New topic? Just create a new folder under `recipes/` (e.g. `recipes/main-dishes/`); it becomes a
 chapter named "Main Dishes". Chapter order comes from `recipes/order.txt` (one folder name per line); folders not listed there
 follow alphabetically.
+
+## Fonts
+
+The book uses Atkinson Hyperlegible (in `assets/fonts/`, SIL Open Font License), a typeface
+designed for easy reading.
 
 ## Building locally
 
@@ -70,6 +76,10 @@ python scripts/build_book.py        # -> dist/recipe-book.pdf
 - **Cover**: `assets/cover.jpg` as the background (a portrait photo with a light fade at the top and bottom), the title, description,
   byline, recipe count and the date the most recent recipe was last changed.
 - **Intro**: `intro.html` at the top of the repo, printed right after the cover. Edit it like any recipe.
+- **Shopping list**: generated on every build from all recipes' ingredients. Items used in two or
+  more recipes are "Everyday basics"; the rest are "Occasional items" with links to the recipe.
+  `shopping-items.txt` maps ingredient wording to a shopping item and aisle; anything it doesn't
+  know yet still appears under "Other" and the build prints a warning so it can be added.
 - **Contents**: every recipe links to its page. A "New & updated" entry at the top links to a page
   listing recipes added or changed in the last 30 days (`--recent-days` to change).
 - **Badges**: those recent recipes carry a green "New" or orange "Updated" badge in the contents and
