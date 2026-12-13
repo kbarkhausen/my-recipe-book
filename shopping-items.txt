@@ -25,6 +25,7 @@ Avocados | Produce | avocado, avocados
 Fresh cilantro | Produce | cilantro
 Fresh mint | Produce | mint
 Fresh ginger | Produce | slices of ginger, fresh ginger
+Fresh spinach | Produce | fresh spinach, spinach
 Salad greens | Produce | fresh salad, salad
 Squash (butternut or summer) | Produce | squash
 
@@ -40,6 +41,7 @@ Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
 # Meat & fish
 Ground bison | Meat & fish | ground bison, bison
 Bacon | Meat & fish | bacon
+Boneless, skinless chicken breast | Meat & fish | chicken breast
 
 # Protein & supplements
 Vanilla protein powder (whey) | Protein & supplements | vanilla protein powder, whey protein, vanilla whey protein powder, vanilla whey protein isolate, whey/casein blend, whey isolate, protein powder
@@ -50,8 +52,9 @@ Maca powder | Protein & supplements | maca
 Light coconut milk (13.5 oz cans) | Canned & jarred | coconut milk
 Fire-roasted diced tomatoes (15 oz cans) | Canned & jarred | fire-roasted tomatoes, diced tomatoes
 Tomato sauce (15 oz cans) | Canned & jarred | tomato sauce
+Vegetarian refried beans (16 oz tin) | Canned & jarred | vegetarian refried beans, refried beans
 Black beans (15 oz cans) | Canned & jarred | black beans
-Low-sodium beef or chicken broth | Canned & jarred | broth
+Low-sodium beef or chicken broth | Canned & jarred | chicken broth, broth
 Apple cider vinegar | Canned & jarred | apple cider vinegar
 Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
 Cooking spray | Canned & jarred | cooking spray
@@ -88,6 +91,9 @@ Ground ginger | Spices & seasonings | ginger powder, ginger
 Chili powder | Spices & seasonings | chili powder
 Cayenne pepper | Spices & seasonings | cayenne
 Smoked paprika | Spices & seasonings | smoked paprika
+Garlic powder | Spices & seasonings | garlic powder
+Onion powder | Spices & seasonings | onion powder
+Chili flakes | Spices & seasonings | chili flakes, red pepper flakes
 Ground cumin | Spices & seasonings | cumin
 Dried oregano | Spices & seasonings | oregano
 
