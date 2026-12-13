@@ -14,7 +14,8 @@ Layout rules:
     element is used if present, otherwise the whole <body>.
   * Images are resolved relative to the recipe file, so keep photos next to the
     recipe (e.g. recipes/snacks/images/high-protein-peanut-butter.jpg).
-  * The cover background is assets/cover.jpg. Replace it with any portrait photo.
+  * The cover background is assets/cover.jpg (8.5x11 portrait with a cream fade
+    baked in at the top and bottom so the dark cover text stays readable).
 
 "New" and "Updated" badges come from git history: a recipe whose file was first
 committed within the last --recent-days days is New; one committed earlier but

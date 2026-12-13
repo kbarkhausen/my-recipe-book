@@ -20,49 +20,49 @@
 
 body { font-family: Georgia, "DejaVu Serif", serif; color: #2b2b2b; font-size: 11pt; line-height: 1.45; }
 
-/* Cover */
+/* Cover: assets/cover.jpg already has a soft cream fade at the top and bottom,
+   so the text uses dark colours. */
 .cover {
   page: cover;
   height: 11in;
-  background: #1b231e center / cover no-repeat;
-  color: #fff;
+  background: #faf6ee center / cover no-repeat;
+  color: #2b2b2b;
   position: relative;
   text-align: center;
   break-after: page;
 }
-.cover-text { padding: 1.1in 0.8in 0; }
+.cover-text { padding: 0.95in 0.8in 0; }
 .cover h1 {
   font-size: 46pt;
-  margin: 0 0 0.18in;
+  margin: 0 0 0.16in;
   letter-spacing: 1px;
-  text-shadow: 0 2pt 6pt rgba(0, 0, 0, 0.6);
+  color: #5e2e14;
 }
 .cover .subtitle {
   font-size: 16pt;
   line-height: 1.35;
-  margin: 0 auto 0.22in;
+  margin: 0 auto 0.2in;
   max-width: 5.6in;
-  color: #f3efe6;
+  color: #3a3a3a;
 }
 .cover .byline {
   display: inline-block;
-  font-size: 11pt;
+  font-size: 10.5pt;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #cfe6b8;
-  border-top: 1pt solid rgba(207, 230, 184, 0.6);
+  color: #2f6b2a;
+  border-top: 1pt solid #8fb27f;
   padding-top: 0.08in;
   margin: 0;
 }
 .cover .cover-footer {
   position: absolute;
-  bottom: 0.45in;
+  bottom: 0.4in;
   left: 0;
   right: 0;
   margin: 0;
   font-size: 10.5pt;
-  color: #fff;
-  text-shadow: 0 1pt 4pt rgba(0, 0, 0, 0.9);
+  color: #3a3a3a;
 }
 
 /* Table of contents */
