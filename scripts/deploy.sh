@@ -21,6 +21,12 @@
 #                          DEPLOY_REMOTE_PATH  (path inside that repo, e.g. files/recipe-book.pdf)
 #                 Optional: DEPLOY_PAGES_BRANCH (default: the repo's default branch)
 #
+#   cloudflare-pages  Publishes the book as its own Cloudflare Pages site
+#                 (https://<project>.pages.dev/recipe-book.pdf, plus a small landing page).
+#                 Secrets: CLOUDFLARE_API_TOKEN (token with "Cloudflare Pages: Edit"),
+#                          CLOUDFLARE_ACCOUNT_ID
+#                 Optional variable: CLOUDFLARE_PAGES_PROJECT (default: barkhausen-recipe-book)
+#
 # Usage: scripts/deploy.sh path/to/recipe-book.pdf
 set -euo pipefail
 
@@ -88,8 +94,33 @@ EOF
     fi
     ;;
 
+  cloudflare-pages)
+    need CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+    export CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID WRANGLER_SEND_METRICS=false
+    project="${CLOUDFLARE_PAGES_PROJECT:-barkhausen-recipe-book}"
+    site="$(mktemp -d)"; trap 'rm -rf "$site"' EXIT
+    cp "$PDF" "$site/recipe-book.pdf"
+    cat > "$site/index.html" <<'HTML'
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Recipe Book</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#2b2b2b;line-height:1.5}
+a.btn{display:inline-block;background:#7a3e1d;color:#fff;padding:.8rem 1.4rem;border-radius:.5rem;text-decoration:none;font-weight:600}</style>
+</head><body>
+<h1>My Recipe Book</h1>
+<p>High-protein, healthy recipes, curated and improved by Klaus Barkhausen. Every recipe was found online,
+tested in my kitchen, improved for flavor, taste and nutrition, and added only when it was a real hit.</p>
+<p><a class="btn" href="recipe-book.pdf">Open the recipe book (PDF)</a></p>
+</body></html>
+HTML
+    # Create the Pages project the first time; ignore the error if it already exists.
+    npx --yes wrangler@4 pages project create "$project" --production-branch main >/dev/null 2>&1 || true
+    npx --yes wrangler@4 pages deploy "$site" --project-name "$project" --branch main --commit-dirty=true
+    echo "Published. The book is at <your Pages URL>/recipe-book.pdf (usually https://$project.pages.dev/recipe-book.pdf; Cloudflare adds a suffix if that name was taken)."
+    ;;
+
   *)
-    echo "::error::Unknown DEPLOY_METHOD '$METHOD' (use sftp, ftp or github-pages)" >&2
+    echo "::error::Unknown DEPLOY_METHOD '$METHOD' (use sftp, ftp, github-pages or cloudflare-pages)" >&2
     exit 1
     ;;
 esac
