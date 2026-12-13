@@ -55,7 +55,7 @@ Baking soda | Grains & baking | baking soda
 Baking powder | Grains & baking | baking powder
 Cornstarch | Grains & baking | cornstarch
 Dutch-process cocoa | Grains & baking | cocoa
-Dark chocolate chips | Grains & baking | dark chocolate chips, chocolate chips
+Dark chocolate (chips or a bar) | Grains & baking | dark chocolate chips, chocolate chips, dark chocolate shavings, dark chocolate
 Guar gum | Grains & baking | guar gum
 Unflavored gelatin | Grains & baking | gelatin
 Instant espresso powder | Grains & baking | instant espresso, espresso powder, espresso
@@ -78,7 +78,7 @@ Dried oregano | Spices & seasonings | oregano
 # Nuts, seeds & dried fruit
 Almonds | Nuts, seeds & dried fruit | almonds, almond
 Walnuts | Nuts, seeds & dried fruit | walnuts
-Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes
+Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes, coconut shavings
 
 # Never on the list
 Water | skip | water
