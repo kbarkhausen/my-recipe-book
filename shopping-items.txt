@@ -28,6 +28,8 @@ Fresh mint | Produce | mint
 Fresh ginger | Produce | slices of ginger, fresh ginger
 Fresh spinach | Produce | fresh spinach, spinach
 Spring onions | Produce | spring onions, spring onion, green onions, scallions
+Fresh figs | Produce | fresh figs, figs
+Rocket (arugula) | Produce | rocket, arugula
 Salad greens | Produce | fresh salad, salad
 Squash (butternut or summer) | Produce | squash
 
@@ -39,11 +41,14 @@ Low-fat cottage cheese | Dairy & eggs | cottage cheese
 Unsweetened almond milk | Dairy & eggs | almond milk
 Light cream cheese | Dairy & eggs | light cream cheese, cream cheese
 Feta cheese | Dairy & eggs | feta cheese, feta
+Camembert | Dairy & eggs | camembert
+Parmesan | Dairy & eggs | parmesan
 Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
 
 # Meat & fish
 Ground bison | Meat & fish | ground bison, bison
 Bacon | Meat & fish | bacon
+Prosciutto crudo | Meat & fish | prosciutto crudo, prosciutto
 Boneless, skinless chicken breast | Meat & fish | chicken breast
 
 # Protein & supplements
@@ -68,6 +73,7 @@ Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 # Grains & baking
 Steel cut oats | Grains & baking | steel cut oats
 Oat flour | Grains & baking | oat flour
+Sourdough bread | Grains & baking | sourdough bread, sourdough
 Almond flour | Grains & baking | almond flour
 Honey | Grains & baking | honey
 Monk fruit sweetener | Grains & baking | monk fruit, monk fruit sweetener, zero-calorie sweetener, liquid or powdered sweetener
