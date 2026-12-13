@@ -34,6 +34,7 @@ Liquid egg whites (pasteurized) | Dairy & eggs | egg whites, egg white, liquid e
 Nonfat plain Greek yogurt | Dairy & eggs | greek yogurt
 Low-fat cottage cheese | Dairy & eggs | cottage cheese
 Unsweetened almond milk | Dairy & eggs | almond milk
+Light cream cheese | Dairy & eggs | light cream cheese, cream cheese
 Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
 
 # Meat & fish
@@ -53,6 +54,7 @@ Black beans (15 oz cans) | Canned & jarred | black beans
 Low-sodium beef or chicken broth | Canned & jarred | broth
 Apple cider vinegar | Canned & jarred | apple cider vinegar
 Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
+Cooking spray | Canned & jarred | cooking spray
 Basil pesto | Canned & jarred | pesto
 Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 
@@ -61,7 +63,7 @@ Steel cut oats | Grains & baking | steel cut oats
 Oat flour | Grains & baking | oat flour
 Almond flour | Grains & baking | almond flour
 Honey | Grains & baking | honey
-Monk fruit sweetener | Grains & baking | monk fruit, monk fruit sweetener, zero-calorie sweetener
+Monk fruit sweetener | Grains & baking | monk fruit, monk fruit sweetener, zero-calorie sweetener, liquid or powdered sweetener
 Vanilla extract | Grains & baking | vanilla extract, pure vanilla extract, vanilla
 Vanilla beans | Grains & baking | vanilla bean
 Baking soda | Grains & baking | baking soda
