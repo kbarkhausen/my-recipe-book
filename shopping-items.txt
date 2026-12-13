@@ -13,6 +13,7 @@
 
 # Produce
 Bananas | Produce | banana, bananas
+Blueberries | Produce | blueberries, blueberry
 Raspberries | Produce | raspberries, raspberry
 Fresh pineapple | Produce | pineapple chunks, pineapple
 Navel oranges | Produce | navel oranges, oranges, orange
