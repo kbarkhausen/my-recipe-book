@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RECIPES_DIR = ROOT / "recipes"
 BOOK_CSS = ROOT / "assets" / "book.css"
 COVER_IMAGE = ROOT / "assets" / "cover.jpg"
+INTRO_FILE = ROOT / "intro.html"  # optional page printed after the cover
 
 DEFAULT_TITLE = "My Recipe Book"
 DEFAULT_SUBTITLE = "High-protein, healthy recipes for better nutrition and the best results"
@@ -251,6 +252,8 @@ def build_html(title: str, subtitle: str, byline: str, recent_days: int) -> tupl
         )
         body += [r.fragment for r in recipes]
 
+    intro = INTRO_FILE.read_text(encoding="utf-8") if INTRO_FILE.exists() else ""
+
     cover_bg = f' style="background-image: url(\'{COVER_IMAGE.as_uri()}\')"' if COVER_IMAGE.exists() else ""
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title></head>
@@ -263,6 +266,7 @@ def build_html(title: str, subtitle: str, byline: str, recent_days: int) -> tupl
   </div>
   <p class="cover-footer">{count} recipes &middot; Last updated {fmt_date(last_updated)}</p>
 </section>
+{intro}
 <section class="toc"><h1>Contents</h1>{''.join(toc)}</section>
 {whats_new}
 {''.join(body)}

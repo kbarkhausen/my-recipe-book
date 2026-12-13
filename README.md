@@ -69,6 +69,7 @@ python scripts/build_book.py        # -> dist/recipe-book.pdf
 
 - **Cover**: `assets/cover.jpg` as the background (a portrait photo with a light fade at the top and bottom), the title, description,
   byline, recipe count and the date the most recent recipe was last changed.
+- **Intro**: `intro.html` at the top of the repo, printed right after the cover. Edit it like any recipe.
 - **Contents**: every recipe links to its page. A "New & updated" entry at the top links to a page
   listing recipes added or changed in the last 30 days (`--recent-days` to change).
 - **Badges**: those recent recipes carry a green "New" or orange "Updated" badge in the contents and
