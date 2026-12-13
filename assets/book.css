@@ -24,16 +24,46 @@ body { font-family: Georgia, "DejaVu Serif", serif; color: #2b2b2b; font-size: 1
 .cover {
   page: cover;
   height: 11in;
-  background: #7a3e1d;
+  background: #1b231e center / cover no-repeat;
   color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  position: relative;
   text-align: center;
   break-after: page;
 }
-.cover h1 { font-size: 44pt; margin: 0 0 0.25in; letter-spacing: 1px; }
-.cover p { font-size: 14pt; margin: 0.05in 0; opacity: 0.85; }
+.cover-text { padding: 1.1in 0.8in 0; }
+.cover h1 {
+  font-size: 46pt;
+  margin: 0 0 0.18in;
+  letter-spacing: 1px;
+  text-shadow: 0 2pt 6pt rgba(0, 0, 0, 0.6);
+}
+.cover .subtitle {
+  font-size: 16pt;
+  line-height: 1.35;
+  margin: 0 auto 0.22in;
+  max-width: 5.6in;
+  color: #f3efe6;
+}
+.cover .byline {
+  display: inline-block;
+  font-size: 11pt;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #cfe6b8;
+  border-top: 1pt solid rgba(207, 230, 184, 0.6);
+  padding-top: 0.08in;
+  margin: 0;
+}
+.cover .cover-footer {
+  position: absolute;
+  bottom: 0.45in;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-size: 10.5pt;
+  color: #fff;
+  text-shadow: 0 1pt 4pt rgba(0, 0, 0, 0.9);
+}
 
 /* Table of contents */
 .toc { page: toc; break-after: page; }
@@ -42,6 +72,36 @@ body { font-family: Georgia, "DejaVu Serif", serif; color: #2b2b2b; font-size: 1
 .toc ul { list-style: none; padding: 0; margin: 0; }
 .toc li a { color: #2b2b2b; text-decoration: none; }
 .toc li a::after { content: leader(".") target-counter(attr(href), page); }
+.toc .toc-special { margin: 0.15in 0 0.1in; font-weight: bold; }
+.toc .toc-special a { color: #2f6b2a; }
+
+/* Badges for recently added / changed recipes */
+.badge {
+  display: inline-block;
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 7pt;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 6pt;
+  padding: 1pt 5pt;
+  vertical-align: middle;
+}
+.badge-new { background: #3c8d3a; }
+.badge-updated { background: #d9822b; }
+.recipe h1 .badge { font-size: 8.5pt; padding: 2pt 7pt; margin-left: 4pt; }
+.recipe .changed-on { font-size: 9pt; color: #888; margin: -0.05in 0 0.05in; }
+
+/* New & updated list */
+.whats-new { page: toc; break-after: page; }
+.whats-new h1 { color: #7a3e1d; }
+.whats-new .intro { color: #666; }
+.whats-new ul { list-style: none; padding: 0; }
+.whats-new li { padding: 5pt 0; border-bottom: 0.5pt solid #eee; }
+.whats-new li a { color: #2b2b2b; text-decoration: none; font-weight: bold; }
+.whats-new li a::after { content: " \2192  p. " target-counter(attr(href), page); font-weight: normal; color: #7a3e1d; }
+.whats-new .wn-meta { color: #888; font-size: 9pt; }
 
 /* Topic divider */
 .topic-divider { break-before: page; break-after: page; padding-top: 3.5in; text-align: center; }

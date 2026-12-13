@@ -40,7 +40,17 @@ pip install -r requirements.txt     # WeasyPrint also needs Pango: `brew install
 python scripts/build_book.py        # -> dist/recipe-book.pdf
 ```
 
-`--title "..."` changes the cover title; `--html-only` writes just the combined HTML.
+`--title`, `--subtitle` and `--byline` change the cover text; `--html-only` writes just the combined HTML.
+
+## What the book shows
+
+- **Cover**: `assets/cover.jpg` as the background (swap in any portrait photo), the title, description,
+  byline, recipe count and the date the most recent recipe was last changed.
+- **Contents**: every recipe links to its page. A "New & updated" entry at the top links to a page
+  listing recipes added or changed in the last 30 days (`--recent-days` to change).
+- **Badges**: those recent recipes carry a green "New" or orange "Updated" badge in the contents and
+  on their own page. Dates come from git history, so they only show when the full history is checked
+  out (the workflow does this).
 
 ## Publishing to the website
 
