@@ -27,6 +27,7 @@ Fresh cilantro | Produce | cilantro
 Fresh mint | Produce | mint
 Fresh ginger | Produce | slices of ginger, fresh ginger
 Fresh spinach | Produce | fresh spinach, spinach
+Spring onions | Produce | spring onions, spring onion, green onions, scallions
 Salad greens | Produce | fresh salad, salad
 Squash (butternut or summer) | Produce | squash
 
@@ -37,6 +38,7 @@ Nonfat plain Greek yogurt | Dairy & eggs | greek yogurt
 Low-fat cottage cheese | Dairy & eggs | cottage cheese
 Unsweetened almond milk | Dairy & eggs | almond milk
 Light cream cheese | Dairy & eggs | light cream cheese, cream cheese
+Feta cheese | Dairy & eggs | feta cheese, feta
 Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
 
 # Meat & fish
@@ -54,6 +56,7 @@ Light coconut milk (13.5 oz cans) | Canned & jarred | coconut milk
 Fire-roasted diced tomatoes (15 oz cans) | Canned & jarred | fire-roasted tomatoes, diced tomatoes
 Tomato sauce (15 oz cans) | Canned & jarred | tomato sauce
 Vegetarian refried beans (16 oz tin) | Canned & jarred | vegetarian refried beans, refried beans
+Chickpeas (cans) | Canned & jarred | chickpeas
 Black beans (15 oz cans) | Canned & jarred | black beans
 Low-sodium beef or chicken broth | Canned & jarred | chicken broth, broth
 Apple cider vinegar | Canned & jarred | apple cider vinegar
