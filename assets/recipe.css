@@ -1,8 +1,15 @@
 /* Styles for reading a single recipe in a browser or on a phone.
+/* Atkinson Hyperlegible: a typeface designed by the Braille Institute for maximum
+   legibility (SIL Open Font License, see assets/fonts/OFL.txt). */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.ttf"); font-weight: normal; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.ttf"); font-weight: bold; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Italic.ttf"); font-weight: normal; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-BoldItalic.ttf"); font-weight: bold; font-style: italic; }
+
    Mirrors the PDF layout in assets/book.css so recipes look the same everywhere. */
 * { box-sizing: border-box; }
 body {
-  font-family: Georgia, "DejaVu Serif", serif;
+  font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif;
   color: #2b2b2b;
   background: #faf7f2;
   margin: 0;
@@ -18,7 +25,7 @@ body {
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
 }
 .recipe h2 {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -49,7 +56,7 @@ body {
 .recipe .meta li:first-child { border-left: none; padding-left: 0; }
 .recipe .meta .label {
   display: block;
-  font-family: system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -87,7 +94,7 @@ body {
   background: #7a3e1d;
   color: #fff;
   text-align: center;
-  font-family: system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif;
   font-size: 0.85rem;
   font-weight: bold;
 }
@@ -109,7 +116,7 @@ body {
 .recipe .notes p, .recipe .tips p, .recipe .storage p { margin: 0; }
 .recipe table { border-collapse: collapse; width: 100%; }
 .recipe th, .recipe td { border-bottom: 1px solid #e3d7c6; padding: 0.35rem 0.6rem; text-align: left; }
-.recipe thead th { font-family: system-ui, sans-serif; font-size: 0.8rem; color: #7a3e1d; vertical-align: bottom; }
+.recipe thead th { font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif; font-size: 0.8rem; color: #7a3e1d; vertical-align: bottom; }
 .recipe td { font-weight: bold; }
 .recipe .fine-print { font-size: 0.8rem; color: #888; margin: 0.4rem 0 0; }
 .recipe .important {
@@ -123,7 +130,7 @@ body {
 
 /* Ingredient groups ("Dry ingredients", "Optional") and sub-lists inside a step */
 .recipe .ingredients h3 {
-  font-family: system-ui, sans-serif;
+  font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -135,6 +142,6 @@ body {
 .recipe .tips h3, .recipe .storage h3, .recipe .notes h3 { font-size: 1rem; margin: 0.9rem 0 0.2rem; }
 .recipe .tips p + ul, .recipe .storage p + ul, .recipe .notes p + ul { margin-top: 0.3rem; }
 .recipe .variation { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 2px dashed #c9b79f; }
-.recipe .variation > h2 { font-family: Georgia, serif; font-size: 1.4rem; letter-spacing: 0; text-transform: none; color: #2b2b2b; }
+.recipe .variation > h2 { font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif; font-size: 1.4rem; letter-spacing: 0; text-transform: none; color: #2b2b2b; }
 .recipe .variation-intro { font-style: italic; color: #5c5c5c; margin: 0 0 1rem; }
 .recipe .variation-result { background: #f6f1e7; border-radius: 6px; padding: 0.6rem 0.8rem; }

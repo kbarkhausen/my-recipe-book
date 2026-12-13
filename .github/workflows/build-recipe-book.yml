@@ -8,6 +8,7 @@ on:
       - "assets/**"
       - "scripts/**"
       - "intro.html"
+      - "shopping-items.txt"
       - "requirements.txt"
       - ".github/workflows/build-recipe-book.yml"
   pull_request:
@@ -16,6 +17,7 @@ on:
       - "assets/**"
       - "scripts/**"
       - "intro.html"
+      - "shopping-items.txt"
   workflow_dispatch:
 
 concurrency:

@@ -30,7 +30,7 @@ import html
 import re
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -40,9 +40,12 @@ RECIPES_DIR = ROOT / "recipes"
 BOOK_CSS = ROOT / "assets" / "book.css"
 COVER_IMAGE = ROOT / "assets" / "cover.jpg"
 INTRO_FILE = ROOT / "intro.html"  # optional page printed after the cover
+SHOPPING_FILE = ROOT / "shopping-items.txt"  # catalog used to build the shopping list
 
 DEFAULT_TITLE = "My Recipe Book"
 DEFAULT_SUBTITLE = "High-protein, healthy recipes for better nutrition and the best results"
+DEFAULT_TAGLINE = ("Every recipe found online, tested in my kitchen, improved for flavor, taste and nutrition, "
+                   "and added only when it was a real hit.")
 DEFAULT_BYLINE = "Curated and improved by Klaus Barkhausen"
 
 # Parts every recipe should have so the book looks consistent (see templates/recipe-template.html).
@@ -60,6 +63,7 @@ class Recipe:
     added: dt.datetime | None
     modified: dt.datetime | None
     status: str | None = None  # "new", "updated" or None
+    ingredients: list[str] = field(default_factory=list)
 
 
 def topic_title(folder: str) -> str:
@@ -187,6 +191,8 @@ def collect(now: dt.datetime, recent_days: int, use_git: bool) -> list[tuple[str
         for f in files:
             anchor = f"{slugify(tdir.name)}--{slugify(f.stem)}"
             title, article = load_recipe(f, anchor)
+            ingredients = [li.get_text(" ", strip=True)
+                           for sec in article.find_all(class_="ingredients") for li in sec.find_all("li")]
             added, modified = git_dates(f, now) if use_git else (None, None)
             status = None
             if added and added >= cutoff:
@@ -195,15 +201,119 @@ def collect(now: dt.datetime, recent_days: int, use_git: bool) -> list[tuple[str
                 status = "updated"
             changed = added if status == "new" else modified
             recipes.append(Recipe(title, anchor, add_badge_to_article(article, status, changed),
-                                  name, added, modified, status))
+                                  name, added, modified, status, ingredients))
         recipes.sort(key=lambda r: r.title.lower())
         chapters.append((name, recipes))
     return chapters
 
 
+# --------------------------------------------------------------------------- shopping list
+
+AISLE_ORDER = ["Produce", "Dairy & eggs", "Meat & fish", "Protein & supplements", "Canned & jarred",
+               "Grains & baking", "Spices & seasonings", "Nuts, seeds & dried fruit", "Other"]
+
+
+def load_shopping_catalog() -> list[tuple[str, str, str]]:
+    """(item, aisle, phrase) triples from shopping-items.txt, longest phrase first."""
+    entries = []
+    if not SHOPPING_FILE.exists():
+        return entries
+    for line in SHOPPING_FILE.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) != 3:
+            print(f"  warning: ignoring malformed line in {SHOPPING_FILE.name}: {line}", file=sys.stderr)
+            continue
+        item, aisle, phrases = parts
+        for phrase in phrases.split(","):
+            if phrase.strip():
+                entries.append((item, aisle, phrase.strip().lower()))
+    entries.sort(key=lambda e: len(e[2]), reverse=True)
+    return entries
+
+
+def clean_ingredient(text: str) -> str:
+    """Strip amounts, units and notes so an unknown ingredient still reads well on the list."""
+    t = re.sub(r"\(.*?\)", "", text)
+    t = t.split(",")[0]
+    t = re.sub(r"^[\d\s/.\u00bc-\u00be\u2150-\u215e\u2013\u2014+\-–~≈]+", "", t)
+    t = re.sub(r"^(cups?|tbsp|tsp|teaspoons?|tablespoons?|oz|g|lbs?|cans?|cloves?|scoops?|pinch of|large|medium|small)\b\s*",
+               "", t, flags=re.I)
+    return t.strip().capitalize() or text
+
+
+def match_ingredient(text: str, catalog) -> list[tuple[str, str]]:
+    """All catalog items mentioned in one ingredient line, e.g. "Salt & black pepper" -> 2 items."""
+    low = text.lower()
+    taken = [False] * len(low)
+    found = []
+    for item, aisle, phrase in catalog:
+        for m in re.finditer(r"(?<![\w-])" + re.escape(phrase) + r"(?![\w-])", low):
+            if any(taken[m.start():m.end()]):
+                continue
+            for i in range(m.start(), m.end()):
+                taken[i] = True
+            if (item, aisle) not in found:
+                found.append((item, aisle))
+    return found
+
+
+def build_shopping_list(all_recipes: list[Recipe]) -> str:
+    catalog = load_shopping_catalog()
+    uses: dict[tuple[str, str], list[Recipe]] = {}
+    for r in all_recipes:
+        for line in r.ingredients:
+            matches = match_ingredient(line, catalog)
+            if not matches:
+                matches = [(clean_ingredient(line), "Other")]
+                print(f"::warning::Shopping list: no match for '{line}' in {r.title}; "
+                      f"add it to {SHOPPING_FILE.name}", file=sys.stderr)
+            for key in matches:
+                if key[1] == "skip":
+                    continue
+                if r not in uses.setdefault(key, []):
+                    uses[key].append(r)
+    if not uses:
+        return ""
+
+    def aisle_rank(aisle: str) -> int:
+        return AISLE_ORDER.index(aisle) if aisle in AISLE_ORDER else len(AISLE_ORDER)
+
+    def render(items, everyday: bool) -> str:
+        by_aisle: dict[str, list] = {}
+        for (item, aisle), rs in items:
+            by_aisle.setdefault(aisle, []).append((item, rs))
+        out = []
+        for aisle in sorted(by_aisle, key=aisle_rank):
+            rows = []
+            for item, rs in sorted(by_aisle[aisle], key=lambda x: x[0].lower()):
+                if everyday:
+                    note = f'<span class="sl-note">{len(rs)} recipes</span>'
+                else:
+                    links = ", ".join(f'<a href="#{r.anchor}">{html.escape(r.title)}</a>' for r in rs)
+                    note = f'<span class="sl-note">for {links}</span>'
+                rows.append(f"<li>{html.escape(item)} {note}</li>")
+            out.append(f'<div class="sl-aisle"><h3>{html.escape(aisle)}</h3><ul>{"".join(rows)}</ul></div>')
+        return "".join(out)
+
+    everyday = [(k, v) for k, v in uses.items() if len(v) >= 2]
+    occasional = [(k, v) for k, v in uses.items() if len(v) < 2]
+    return (
+        '<section class="shopping-list" id="shopping-list"><h1>Shopping list</h1>'
+        '<p class="intro-line">Built from every recipe in this book, so it stays up to date as recipes are added or changed.</p>'
+        '<h2>Everyday basics</h2><p class="sl-explain">Used in two or more recipes. Worth keeping stocked.</p>'
+        f'<div class="sl-columns">{render(everyday, True)}</div>'
+        '<h2>Occasional items</h2><p class="sl-explain">Needed for one recipe. Add them to your basket when you plan to make it.</p>'
+        f'<div class="sl-columns">{render(occasional, False)}</div>'
+        "</section>"
+    )
+
+
 # --------------------------------------------------------------------------- document
 
-def build_html(title: str, subtitle: str, byline: str, recent_days: int) -> tuple[str, int]:
+def build_html(title: str, subtitle: str, tagline: str, byline: str, recent_days: int) -> tuple[str, int]:
     now = dt.datetime.now(dt.timezone.utc)
     use_git = git_history_available()
     if not use_git:
@@ -221,7 +331,11 @@ def build_html(title: str, subtitle: str, byline: str, recent_days: int) -> tupl
     def toc_link(r: Recipe) -> str:
         return f'<li><a href="#{r.anchor}">{html.escape(r.title)} {badge(r.status)}</a></li>'
 
+    shopping = build_shopping_list(all_recipes)
+
     toc = []
+    if shopping:
+        toc.append('<ul class="toc-special"><li><a href="#shopping-list">Shopping list</a></li></ul>')
     if recent:
         toc.append('<ul class="toc-special"><li><a href="#whats-new">'
                    f'New &amp; updated in the last {recent_days} days ({len(recent)})</a></li></ul>')
@@ -262,11 +376,13 @@ def build_html(title: str, subtitle: str, byline: str, recent_days: int) -> tupl
   <div class="cover-text">
     <h1>{html.escape(title)}</h1>
     <p class="subtitle">{html.escape(subtitle)}</p>
+    <p class="tagline">{html.escape(tagline)}</p>
     <p class="byline">{html.escape(byline)}</p>
   </div>
   <p class="cover-footer">{count} recipes &middot; Last updated {fmt_date(last_updated)}</p>
 </section>
 {intro}
+{shopping}
 <section class="toc"><h1>Contents</h1>{''.join(toc)}</section>
 {whats_new}
 {''.join(body)}
@@ -279,6 +395,7 @@ def main() -> int:
     ap.add_argument("-o", "--output", default=str(ROOT / "dist" / "recipe-book.pdf"))
     ap.add_argument("--title", default=DEFAULT_TITLE)
     ap.add_argument("--subtitle", default=DEFAULT_SUBTITLE)
+    ap.add_argument("--tagline", default=DEFAULT_TAGLINE)
     ap.add_argument("--byline", default=DEFAULT_BYLINE)
     ap.add_argument("--recent-days", type=int, default=30, help="window for New/Updated badges (default 30)")
     ap.add_argument("--html-only", action="store_true", help="write the combined HTML next to the PDF path and stop")
@@ -288,7 +405,7 @@ def main() -> int:
         print(f"No recipes folder at {RECIPES_DIR}", file=sys.stderr)
         return 1
 
-    doc, count = build_html(args.title, args.subtitle, args.byline, args.recent_days)
+    doc, count = build_html(args.title, args.subtitle, args.tagline, args.byline, args.recent_days)
     if count == 0:
         print("No recipes found; nothing to build.", file=sys.stderr)
         return 1

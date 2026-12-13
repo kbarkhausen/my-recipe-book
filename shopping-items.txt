@@ -1,0 +1,84 @@
+# Shopping list catalog
+#
+# The book's shopping list is built from every recipe's ingredient list. This file tells the
+# build which shopping item an ingredient line refers to, and which aisle it belongs in.
+#
+# Format:  Item name | Aisle | words that identify it in an ingredient line (comma separated)
+# - Matching ignores upper/lower case; longer phrases win over shorter ones, so
+#   "vanilla bean" is matched before "vanilla".
+# - Use the aisle "skip" for things you never need to buy (like water).
+# - If a new recipe uses something not listed here, the build still works: the item shows up
+#   under "Other" and the build prints a warning. Add a line here to file it properly.
+# - Items used in 2 or more recipes go on the "Everyday" list; the rest go on "Occasional".
+
+# Produce
+Bananas | Produce | banana, bananas
+Lemons (or lemon juice) | Produce | lemon juice, lemon, lemons
+Sweet potatoes | Produce | sweet potato, sweet potatoes
+Onions | Produce | onion, onions
+Garlic | Produce | garlic
+Red bell peppers | Produce | red bell pepper, bell pepper
+Avocados | Produce | avocado, avocados
+Fresh cilantro | Produce | cilantro
+
+# Dairy, eggs & milk alternatives
+Eggs | Dairy & eggs | egg, eggs
+Liquid egg whites (pasteurized) | Dairy & eggs | egg whites, egg white, liquid egg whites
+Nonfat plain Greek yogurt | Dairy & eggs | greek yogurt
+Low-fat cottage cheese | Dairy & eggs | cottage cheese
+Unsweetened almond milk | Dairy & eggs | almond milk
+
+# Meat & fish
+Ground bison | Meat & fish | ground bison, bison
+
+# Protein & supplements
+Vanilla protein powder (whey) | Protein & supplements | vanilla protein powder, whey protein, vanilla whey protein powder, vanilla whey protein isolate, whey/casein blend, whey isolate, protein powder
+PB2 powdered peanut butter | Protein & supplements | pb2, powdered peanut butter
+Maca powder | Protein & supplements | maca
+
+# Canned & jarred
+Light coconut milk (13.5 oz cans) | Canned & jarred | coconut milk
+Fire-roasted diced tomatoes (15 oz cans) | Canned & jarred | fire-roasted tomatoes, diced tomatoes
+Tomato sauce (15 oz cans) | Canned & jarred | tomato sauce
+Black beans (15 oz cans) | Canned & jarred | black beans
+Low-sodium beef or chicken broth | Canned & jarred | broth
+Apple cider vinegar | Canned & jarred | apple cider vinegar
+Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
+
+# Grains & baking
+Steel cut oats | Grains & baking | steel cut oats
+Oat flour | Grains & baking | oat flour
+Monk fruit sweetener | Grains & baking | monk fruit, monk fruit sweetener, zero-calorie sweetener
+Vanilla extract | Grains & baking | vanilla extract, pure vanilla extract, vanilla
+Vanilla beans | Grains & baking | vanilla bean
+Baking soda | Grains & baking | baking soda
+Baking powder | Grains & baking | baking powder
+Cornstarch | Grains & baking | cornstarch
+Dutch-process cocoa | Grains & baking | cocoa
+Dark chocolate chips | Grains & baking | dark chocolate chips, chocolate chips
+Guar gum | Grains & baking | guar gum
+Unflavored gelatin | Grains & baking | gelatin
+Instant espresso powder | Grains & baking | instant espresso, espresso powder, espresso
+
+# Spices & seasonings
+Sea salt | Spices & seasonings | salt, sea salt, fine sea salt
+Black pepper | Spices & seasonings | black pepper
+Ground cinnamon (Ceylon) | Spices & seasonings | cinnamon, ground cinnamon, ceylon cinnamon, vietnamese cinnamon powder
+Cinnamon sticks | Spices & seasonings | cinnamon stick, cinnamon sticks
+Ground nutmeg | Spices & seasonings | nutmeg
+Ground cardamom | Spices & seasonings | cardamom
+Turmeric powder | Spices & seasonings | turmeric
+Ground ginger | Spices & seasonings | ginger powder, ginger
+Chili powder | Spices & seasonings | chili powder
+Cayenne pepper | Spices & seasonings | cayenne
+Smoked paprika | Spices & seasonings | smoked paprika
+Ground cumin | Spices & seasonings | cumin
+Dried oregano | Spices & seasonings | oregano
+
+# Nuts, seeds & dried fruit
+Almonds | Nuts, seeds & dried fruit | almonds, almond
+Walnuts | Nuts, seeds & dried fruit | walnuts
+Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes
+
+# Never on the list
+Water | skip | water
