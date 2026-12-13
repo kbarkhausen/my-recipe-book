@@ -41,12 +41,16 @@ Every recipe uses the same layout, in the PDF and when opened in a browser:
 | `nutrition` | no | Nutrition table |
 | `storage` | no | Blue card; `<p class="important">` inside it is a red safety callout |
 | `notes` | no | Orange card for background and sources |
+| `variation` | no | A second version of the recipe (e.g. higher-protein), with its own `recipe-body` |
+
+Inside `ingredients` you can group items with `<h3>` headings ("Dry ingredients", "Optional"), and a
+preparation step can contain a short `<ul>` of sub-items.
 
 The build warns (shown on the Actions run) if a recipe is missing a required part.
 
 New topic? Just create a new folder under `recipes/` (e.g. `recipes/main-dishes/`); it becomes a
-chapter named "Main Dishes". Chapters are alphabetical unless you list folder names, one per line,
-in `recipes/order.txt`.
+chapter named "Main Dishes". Chapter order comes from `recipes/order.txt` (one folder name per line); folders not listed there
+follow alphabetically.
 
 ## Building locally
 
