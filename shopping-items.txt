@@ -45,11 +45,13 @@ Feta cheese | Dairy & eggs | feta cheese, feta
 Camembert | Dairy & eggs | camembert
 Parmesan | Dairy & eggs | parmesan
 Cheddar cheese | Dairy & eggs | cheddar cheese, cheddar
+Light mozzarella (shredded) | Dairy & eggs | light mozzarella, mozzarella
 Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
 
 # Meat & fish
 Ground bison | Meat & fish | ground bison, bison
 Bacon | Meat & fish | bacon
+Lean ground beef | Meat & fish | lean ground beef, ground beef
 Chicken thighs (boneless) | Meat & fish | chicken thighs
 Prosciutto crudo | Meat & fish | prosciutto crudo, prosciutto
 Boneless, skinless chicken breast | Meat & fish | chicken breast
@@ -69,6 +71,7 @@ Vegetarian refried beans (16 oz tin) | Canned & jarred | vegetarian refried bean
 Chickpeas (cans) | Canned & jarred | chickpeas
 Black beans (15 oz cans) | Canned & jarred | black beans
 Low-sodium beef or chicken broth | Canned & jarred | chicken broth, broth
+Dill pickles | Canned & jarred | diced pickles, pickles
 Apple cider vinegar | Canned & jarred | apple cider vinegar
 Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
 Cooking spray | Canned & jarred | cooking spray
@@ -78,6 +81,7 @@ Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 # Grains & baking
 Steel cut oats | Grains & baking | steel cut oats
 Oat flour | Grains & baking | oat flour
+Rice paper sheets | Grains & baking | rice paper sheets, rice paper
 Rice | Grains & baking | raw rice, rice
 Sourdough bread | Grains & baking | sourdough bread, sourdough
 Almond flour | Grains & baking | almond flour
@@ -117,6 +121,7 @@ Dried oregano | Spices & seasonings | oregano
 # Nuts, seeds & dried fruit
 Almonds | Nuts, seeds & dried fruit | almonds, almond
 Chia seeds | Nuts, seeds & dried fruit | chia seeds, chia
+Sesame seeds | Nuts, seeds & dried fruit | sesame seeds
 Walnuts | Nuts, seeds & dried fruit | walnuts
 Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes, coconut shavings
 
