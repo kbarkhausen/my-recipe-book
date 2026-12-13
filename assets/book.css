@@ -81,13 +81,13 @@ body { font-family: "Atkinson Hyperlegible", "DejaVu Sans", sans-serif; color: #
 }
 
 /* Intro page */
-.intro { page: toc; break-after: page; padding: 0.9in 0.45in 0; }
-.intro h1 { color: #5e2e14; font-size: 28pt; margin: 0 0 0.25in; }
-.intro h1::after { content: ""; display: block; width: 0.9in; border-bottom: 2pt solid #2f6b2a; margin-top: 0.14in; }
-.intro p { font-size: 12pt; line-height: 1.65; margin: 0 0 0.16in; }
-.intro .lead { font-size: 14pt; font-style: italic; color: #3a3a3a; }
-.intro .signature { margin-top: 0.35in; font-style: italic; font-size: 14pt; color: #5e2e14; }
-.intro .signature::before { content: "\2014\00a0"; }
+section.intro { page: toc; break-after: page; padding: 0.9in 0.45in 0; }
+section.intro h1 { color: #5e2e14; font-size: 28pt; margin: 0 0 0.25in; }
+section.intro h1::after { content: ""; display: block; width: 0.9in; border-bottom: 2pt solid #2f6b2a; margin-top: 0.14in; }
+section.intro p { font-size: 12pt; line-height: 1.65; margin: 0 0 0.16in; }
+section.intro .lead { font-size: 14pt; font-style: italic; color: #3a3a3a; }
+section.intro .signature { margin-top: 0.35in; font-style: italic; font-size: 14pt; color: #5e2e14; }
+section.intro .signature::before { content: "\2014\00a0"; }
 
 /* Shopping list (generated from the recipes) */
 .shopping-list { page: toc; break-after: page; }
