@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Title</title>
+  <!-- HOW TO USE
+       1. Copy this file into a topic folder, e.g. recipes/breakfast/protein-oats.html
+       2. Put the photo in that folder's images/ subfolder (landscape works best).
+       3. Fill in the parts below. Keep the class names as they are: they drive the layout
+          in both the PDF and the browser, so every recipe looks the same.
+       4. Delete any optional section you don't need (tips, nutrition, storage, notes). -->
+  <link rel="stylesheet" href="../../assets/recipe.css">
+</head>
+<body>
+  <article class="recipe">
+    <!-- REQUIRED: title and a one-line description -->
+    <header class="recipe-header">
+      <h1>Recipe Title</h1>
+      <p class="summary">One sentence on what it is and why it's good.</p>
+    </header>
+
+    <!-- REQUIRED: photo -->
+    <figure class="recipe-photo">
+      <img class="photo" src="images/recipe-name.jpg" alt="Photo of the dish">
+    </figure>
+
+    <!-- REQUIRED: quick facts. Use 2 to 4 of these, any labels you like
+         (Serves, Yield, Prep, Cook, Total, Protein per serving, Storage...) -->
+    <ul class="meta">
+      <li><span class="label">Serves</span><span class="value">4</span></li>
+      <li><span class="label">Prep</span><span class="value">10 min</span></li>
+      <li><span class="label">Cook</span><span class="value">20 min</span></li>
+    </ul>
+
+    <!-- REQUIRED: ingredients on the left, preparation steps on the right -->
+    <div class="recipe-body">
+      <section class="ingredients">
+        <h2>Ingredients</h2>
+        <ul>
+          <li>1 cup something</li>
+          <li>2 tbsp something else</li>
+        </ul>
+        <!-- Optional: split ingredients into groups with an <h3> before each list -->
+        <h3>Dry ingredients</h3>
+        <ul>
+          <li>1 cup flour</li>
+        </ul>
+      </section>
+
+      <section class="steps">
+        <h2>Preparation</h2>
+        <ol>
+          <li>First step, one action per line.</li>
+          <li>Second step. A step can have a short sub-list:
+            <ul>
+              <li>item one</li>
+              <li>item two</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- OPTIONAL: tips, variations or consistency fixes (green card) -->
+    <section class="tips">
+      <h2>Tips &amp; Adjustments</h2>
+      <ul>
+        <li><strong>Too thick:</strong> what to do.</li>
+      </ul>
+    </section>
+
+    <!-- OPTIONAL: nutrition table -->
+    <section class="nutrition">
+      <h2>Estimated Nutritional Information</h2>
+      <table>
+        <thead>
+          <tr><th></th><th>Per serving</th><th>Whole recipe</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Calories</th><td>~0 kcal</td><td>~0 kcal</td></tr>
+          <tr><th>Protein</th><td>~0 g</td><td>~0 g</td></tr>
+          <tr><th>Carbohydrates</th><td>~0 g</td><td>~0 g</td></tr>
+          <tr><th>Fat</th><td>~0 g</td><td>~0 g</td></tr>
+        </tbody>
+      </table>
+      <p class="fine-print">Nutritional values are approximate.</p>
+    </section>
+
+    <!-- OPTIONAL: storage (blue card). The "important" box is for food-safety warnings. -->
+    <section class="storage">
+      <h2>Storage</h2>
+      <ul>
+        <li>Keeps in the fridge for 3 days.</li>
+      </ul>
+      <p class="important"><strong>Important:</strong> Any safety warning goes here.</p>
+    </section>
+
+    <!-- OPTIONAL: a second version of the recipe, laid out the same way
+    <section class="variation">
+      <h2>Variation: Higher Protein</h2>
+      <p class="variation-intro">What changes and why.</p>
+      <div class="recipe-body">
+        <section class="ingredients"><h2>Ingredients</h2><ul><li>...</li></ul></section>
+        <section class="steps"><h2>Preparation</h2><ol><li>...</li></ol></section>
+      </div>
+    </section>
+    -->
+
+    <!-- OPTIONAL: background, sources, why it works (orange card) -->
+    <section class="notes">
+      <h2>Notes</h2>
+      <ul>
+        <li>Anything else worth knowing.</li>
+      </ul>
+    </section>
+  </article>
+</body>
+</html>

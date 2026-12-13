@@ -1,0 +1,140 @@
+/* Styles for reading a single recipe in a browser or on a phone.
+   Mirrors the PDF layout in assets/book.css so recipes look the same everywhere. */
+* { box-sizing: border-box; }
+body {
+  font-family: Georgia, "DejaVu Serif", serif;
+  color: #2b2b2b;
+  background: #faf7f2;
+  margin: 0;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+}
+.recipe {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 2rem 2.25rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+}
+.recipe h2 {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a3e1d;
+  margin: 0 0 0.6rem;
+}
+
+/* Header */
+.recipe-header { border-bottom: 3px solid #7a3e1d; padding-bottom: 0.6rem; margin-bottom: 1rem; }
+.recipe-header h1 { font-size: 2.1rem; line-height: 1.15; margin: 0; }
+.recipe-header .summary { font-style: italic; color: #5c5c5c; margin: 0.4rem 0 0; font-size: 1.1rem; }
+
+/* Photo */
+.recipe-photo { margin: 0 0 1rem; }
+.recipe-photo .photo { display: block; width: 100%; height: 320px; object-fit: cover; border-radius: 8px; }
+
+/* Quick facts */
+.recipe .meta {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  border-top: 1px solid #e3d7c6;
+  border-bottom: 1px solid #e3d7c6;
+}
+.recipe .meta li { flex: 1 1 140px; padding: 0.6rem 0.8rem; border-left: 1px solid #e3d7c6; }
+.recipe .meta li:first-child { border-left: none; padding-left: 0; }
+.recipe .meta .label {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #999;
+}
+.recipe .meta .value { display: block; font-weight: bold; }
+
+/* Ingredients (left) + Preparation (right); stacks on phones */
+.recipe-body { display: grid; grid-template-columns: 2fr 3fr; gap: 1.75rem; margin-bottom: 1rem; align-items: start; }
+@media (max-width: 640px) { .recipe-body { grid-template-columns: 1fr; } .recipe { padding: 1.25rem; } }
+.recipe .ingredients { background: #f6f1e7; border-radius: 8px; padding: 1rem 1.1rem 0.6rem; }
+.recipe .ingredients ul { list-style: none; padding: 0; margin: 0; }
+.recipe .ingredients li { display: flex; gap: 0.6rem; padding: 0.35rem 0; border-bottom: 1px dotted #d8cbb6; }
+.recipe .ingredients li:last-child { border-bottom: none; }
+.recipe .ingredients li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.4rem;
+  border: 1.5px solid #7a3e1d;
+  border-radius: 2px;
+}
+.recipe .steps ol { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+.recipe .steps ol > li { counter-increment: step; position: relative; padding: 0 0 0.9rem 2.4rem; }
+.recipe .steps ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  line-height: 1.6rem;
+  border-radius: 50%;
+  background: #7a3e1d;
+  color: #fff;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* Optional cards, always in this order: tips, nutrition, storage, notes */
+.recipe .tips, .recipe .nutrition, .recipe .storage, .recipe .notes {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 8px;
+  border-left: 4px solid;
+}
+.recipe .tips { background: #eef5ea; border-color: #3c8d3a; }
+.recipe .tips h2 { color: #2f6b2a; }
+.recipe .nutrition { background: #fbf8f3; border-color: #7a3e1d; }
+.recipe .storage { background: #eef3f8; border-color: #3b6ea5; }
+.recipe .storage h2 { color: #2d5785; }
+.recipe .notes { background: #fdf3e7; border-color: #e0a060; }
+.recipe .tips ul, .recipe .storage ul, .recipe .notes ul { margin: 0; padding-left: 1.2rem; }
+.recipe .notes p, .recipe .tips p, .recipe .storage p { margin: 0; }
+.recipe table { border-collapse: collapse; width: 100%; }
+.recipe th, .recipe td { border-bottom: 1px solid #e3d7c6; padding: 0.35rem 0.6rem; text-align: left; }
+.recipe thead th { font-family: system-ui, sans-serif; font-size: 0.8rem; color: #7a3e1d; vertical-align: bottom; }
+.recipe td { font-weight: bold; }
+.recipe .fine-print { font-size: 0.8rem; color: #888; margin: 0.4rem 0 0; }
+.recipe .important {
+  background: #fdecea;
+  border: 1px solid #e3a39b;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.8rem 0 0;
+}
+.recipe .important strong { color: #b03024; }
+
+/* Ingredient groups ("Dry ingredients", "Optional") and sub-lists inside a step */
+.recipe .ingredients h3 {
+  font-family: system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6a4d;
+  margin: 0.9rem 0 0.2rem;
+}
+.recipe .steps ol > li ul { list-style: disc; margin: 0.25rem 0 0; padding-left: 1.2rem; }
+
+.recipe .tips h3, .recipe .storage h3, .recipe .notes h3 { font-size: 1rem; margin: 0.9rem 0 0.2rem; }
+.recipe .tips p + ul, .recipe .storage p + ul, .recipe .notes p + ul { margin-top: 0.3rem; }
+.recipe .variation { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 2px dashed #c9b79f; }
+.recipe .variation > h2 { font-family: Georgia, serif; font-size: 1.4rem; letter-spacing: 0; text-transform: none; color: #2b2b2b; }
+.recipe .variation-intro { font-style: italic; color: #5c5c5c; margin: 0 0 1rem; }
+.recipe .variation-result { background: #f6f1e7; border-radius: 6px; padding: 0.6rem 0.8rem; }
