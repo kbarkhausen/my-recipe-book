@@ -43,7 +43,10 @@ DEFAULT_TITLE = "My Recipe Book"
 DEFAULT_SUBTITLE = "High-protein, healthy recipes for better nutrition and the best results"
 DEFAULT_BYLINE = "Curated and improved by Klaus Barkhausen"
 
-BADGE_LABEL = {"new": "★ New", "updated": "↻ Updated"}
+# Parts every recipe should have so the book looks consistent (see templates/recipe-template.html).
+REQUIRED_PARTS = ["recipe-header", "recipe-photo", "meta", "recipe-body", "ingredients", "steps"]
+
+BADGE_LABEL ={"new": "★ New", "updated": "↻ Updated"}
 
 
 @dataclass
@@ -128,6 +131,13 @@ def load_recipe(path: Path, anchor: str) -> tuple[str, BeautifulSoup]:
     h1 = article.find("h1")
     title = h1.get_text(strip=True) if h1 else (soup.title.get_text(strip=True) if soup.title else path.stem)
     article["id"] = anchor
+
+    missing = [c for c in REQUIRED_PARTS if article.find(class_=c) is None]
+    if missing:
+        rel = path.relative_to(ROOT)
+        # "::warning" shows up as an annotation on the GitHub Actions run.
+        print(f"::warning file={rel}::{rel} is missing {', '.join(missing)}; "
+              "see templates/recipe-template.html for the standard layout", file=sys.stderr)
 
     for img in article.find_all("img", src=True):
         src = img["src"]

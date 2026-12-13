@@ -26,7 +26,23 @@ scripts/
 
 1. Copy `templates/recipe-template.html` into a topic folder, e.g. `recipes/snacks/salsa.html`.
 2. Put its photo in that folder's `images/` subfolder and point the `<img src>` at it.
-3. Commit and push to `main`. The **Build recipe book** action builds the PDF and uploads it.
+3. Fill in the template and delete the optional sections you don't need.
+4. Commit and push to `main`. The **Build recipe book** action builds the PDF and uploads it.
+
+Every recipe uses the same layout, in the PDF and when opened in a browser:
+
+| Part | Required | Looks like |
+|---|---|---|
+| `recipe-header` | yes | Title, badge if new/updated, one-line description |
+| `recipe-photo` | yes | Full-width photo |
+| `meta` | yes | Quick-facts strip (Serves, Prep, Cook, Yield...) |
+| `recipe-body` › `ingredients` + `steps` | yes | Ingredients checklist on the left, numbered preparation steps on the right |
+| `tips` | no | Green card for tips, variations, consistency fixes |
+| `nutrition` | no | Nutrition table |
+| `storage` | no | Blue card; `<p class="important">` inside it is a red safety callout |
+| `notes` | no | Orange card for background and sources |
+
+The build warns (shown on the Actions run) if a recipe is missing a required part.
 
 New topic? Just create a new folder under `recipes/` (e.g. `recipes/main-dishes/`); it becomes a
 chapter named "Main Dishes". Chapters are alphabetical unless you list folder names, one per line,

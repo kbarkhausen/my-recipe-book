@@ -2,43 +2,96 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recipe Title</title>
-  <!-- Copy this file into a topic folder (e.g. recipes/breakfast/my-recipe.html).
-       Put photos in that folder's images/ subfolder. Paths below assume that layout. -->
+  <!-- HOW TO USE
+       1. Copy this file into a topic folder, e.g. recipes/breakfast/protein-oats.html
+       2. Put the photo in that folder's images/ subfolder (landscape works best).
+       3. Fill in the parts below. Keep the class names as they are: they drive the layout
+          in both the PDF and the browser, so every recipe looks the same.
+       4. Delete any optional section you don't need (tips, nutrition, storage, notes). -->
   <link rel="stylesheet" href="../../assets/recipe.css">
 </head>
 <body>
   <article class="recipe">
-    <h1>Recipe Title</h1>
-    <p class="summary">One or two sentences about the dish.</p>
+    <!-- REQUIRED: title and a one-line description -->
+    <header class="recipe-header">
+      <h1>Recipe Title</h1>
+      <p class="summary">One sentence on what it is and why it's good.</p>
+    </header>
 
-    <figure>
-      <img class="photo" src="images/my-recipe.jpg" alt="Photo of the dish">
+    <!-- REQUIRED: photo -->
+    <figure class="recipe-photo">
+      <img class="photo" src="images/recipe-name.jpg" alt="Photo of the dish">
     </figure>
 
+    <!-- REQUIRED: quick facts. Use 2 to 4 of these, any labels you like
+         (Serves, Yield, Prep, Cook, Total, Protein per serving, Storage...) -->
     <ul class="meta">
-      <li><strong>Serves:</strong> 4</li>
-      <li><strong>Prep:</strong> 10 min</li>
-      <li><strong>Cook:</strong> 20 min</li>
+      <li><span class="label">Serves</span><span class="value">4</span></li>
+      <li><span class="label">Prep</span><span class="value">10 min</span></li>
+      <li><span class="label">Cook</span><span class="value">20 min</span></li>
     </ul>
 
-    <section class="ingredients">
-      <h2>Ingredients</h2>
+    <!-- REQUIRED: ingredients on the left, preparation steps on the right -->
+    <div class="recipe-body">
+      <section class="ingredients">
+        <h2>Ingredients</h2>
+        <ul>
+          <li>1 cup something</li>
+          <li>2 tbsp something else</li>
+        </ul>
+      </section>
+
+      <section class="steps">
+        <h2>Preparation</h2>
+        <ol>
+          <li>First step, one action per line.</li>
+          <li>Second step.</li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- OPTIONAL: tips, variations or consistency fixes (green card) -->
+    <section class="tips">
+      <h2>Tips &amp; Adjustments</h2>
       <ul>
-        <li>1 cup something</li>
+        <li><strong>Too thick:</strong> what to do.</li>
       </ul>
     </section>
 
-    <section class="steps">
-      <h2>Steps</h2>
-      <ol>
-        <li>Do the first thing.</li>
-      </ol>
+    <!-- OPTIONAL: nutrition table -->
+    <section class="nutrition">
+      <h2>Estimated Nutritional Information</h2>
+      <table>
+        <thead>
+          <tr><th></th><th>Per serving</th><th>Whole recipe</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Calories</th><td>~0 kcal</td><td>~0 kcal</td></tr>
+          <tr><th>Protein</th><td>~0 g</td><td>~0 g</td></tr>
+          <tr><th>Carbohydrates</th><td>~0 g</td><td>~0 g</td></tr>
+          <tr><th>Fat</th><td>~0 g</td><td>~0 g</td></tr>
+        </tbody>
+      </table>
+      <p class="fine-print">Nutritional values are approximate.</p>
     </section>
 
+    <!-- OPTIONAL: storage (blue card). The "important" box is for food-safety warnings. -->
+    <section class="storage">
+      <h2>Storage</h2>
+      <ul>
+        <li>Keeps in the fridge for 3 days.</li>
+      </ul>
+      <p class="important"><strong>Important:</strong> Any safety warning goes here.</p>
+    </section>
+
+    <!-- OPTIONAL: background, sources, why it works (orange card) -->
     <section class="notes">
       <h2>Notes</h2>
-      <p>Optional tips, variations, or where the recipe came from.</p>
+      <ul>
+        <li>Anything else worth knowing.</li>
+      </ul>
     </section>
   </article>
 </body>
