@@ -19,6 +19,8 @@
 #                 built from, e.g. a Cloudflare Pages or GitHub Pages site. The host redeploys
 #                 the site by itself after the commit. DEPLOY_SITE_REPO / DEPLOY_SITE_TOKEN /
 #                 DEPLOY_SITE_BRANCH can be used instead of the DEPLOY_PAGES_* names.
+#                 DEPLOY_REMOTE_PATH defaults to public/assets/recipe-book.pdf (the public
+#                 folder of a React/Vite site, served as https://<site>/assets/recipe-book.pdf).
 #
 #   github-pages  A site built from another GitHub repo (e.g. you.github.io).
 #                 Secrets: DEPLOY_PAGES_REPO   (owner/name),
@@ -82,6 +84,9 @@ EOF
     DEPLOY_PAGES_REPO="${DEPLOY_PAGES_REPO:-${DEPLOY_SITE_REPO:-}}"
     DEPLOY_PAGES_TOKEN="${DEPLOY_PAGES_TOKEN:-${DEPLOY_SITE_TOKEN:-}}"
     DEPLOY_PAGES_BRANCH="${DEPLOY_PAGES_BRANCH:-${DEPLOY_SITE_BRANCH:-}}"
+    if [[ "$METHOD" == site-repo && -z "${DEPLOY_REMOTE_PATH:-}" ]]; then
+      DEPLOY_REMOTE_PATH="public/assets/recipe-book.pdf"
+    fi
     need DEPLOY_PAGES_REPO DEPLOY_PAGES_TOKEN DEPLOY_REMOTE_PATH
     workdir="$(mktemp -d)"; trap 'rm -rf "$workdir"' EXIT
     branch_args=()
