@@ -1,0 +1,64 @@
+/* Print styles for the compiled recipe book PDF (rendered by WeasyPrint). */
+@page {
+  size: Letter;
+  margin: 0.8in 0.75in 0.9in;
+  @bottom-center {
+    content: counter(page);
+    font-family: Georgia, serif;
+    font-size: 9pt;
+    color: #888;
+  }
+  @top-right {
+    content: string(topic);
+    font-family: Georgia, serif;
+    font-size: 9pt;
+    color: #aaa;
+  }
+}
+@page cover { margin: 0; @bottom-center { content: none; } @top-right { content: none; } }
+@page toc { @top-right { content: none; } }
+
+body { font-family: Georgia, "DejaVu Serif", serif; color: #2b2b2b; font-size: 11pt; line-height: 1.45; }
+
+/* Cover */
+.cover {
+  page: cover;
+  height: 11in;
+  background: #7a3e1d;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  break-after: page;
+}
+.cover h1 { font-size: 44pt; margin: 0 0 0.25in; letter-spacing: 1px; }
+.cover p { font-size: 14pt; margin: 0.05in 0; opacity: 0.85; }
+
+/* Table of contents */
+.toc { page: toc; break-after: page; }
+.toc h1 { color: #7a3e1d; }
+.toc h2 { color: #7a3e1d; font-size: 13pt; margin: 0.25in 0 0.05in; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li a { color: #2b2b2b; text-decoration: none; }
+.toc li a::after { content: leader(".") target-counter(attr(href), page); }
+
+/* Topic divider */
+.topic-divider { break-before: page; break-after: page; padding-top: 3.5in; text-align: center; }
+.topic-divider h1 { string-set: topic content(); font-size: 36pt; color: #7a3e1d; margin: 0; }
+.topic-divider p { color: #888; }
+
+/* Recipes */
+.recipe { break-before: page; }
+.recipe h1 { color: #7a3e1d; margin: 0 0 0.1in; font-size: 22pt; }
+.recipe .summary { font-style: italic; color: #555; margin-top: 0; }
+.recipe .photo { width: 68%; border-radius: 4pt; }
+.recipe figure { margin: 0 0 0.1in; text-align: center; }
+.recipe .meta { list-style: none; padding: 0; margin: 0.1in 0; color: #555; font-size: 10pt; }
+.recipe .meta li { display: inline; margin-right: 0.3in; }
+.recipe h2 { color: #7a3e1d; font-size: 13pt; border-bottom: 0.5pt solid #eadfd3; padding-bottom: 2pt; margin-top: 0.2in; }
+.recipe .ingredients ul { display: flex; flex-wrap: wrap; padding-left: 1.2em; }
+.recipe .ingredients li { width: 48%; margin-right: 2%; }
+.recipe li { break-inside: avoid; margin-bottom: 2pt; }
+.recipe .notes { background: #fdf3e7; padding: 6pt 10pt; border-left: 3pt solid #e0a060; font-size: 10pt; }
+.recipe .notes, .recipe section { break-inside: avoid; }

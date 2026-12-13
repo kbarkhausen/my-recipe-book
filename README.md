@@ -1,3 +1,61 @@
 # My Recipe Book
 
-Recipes as HTML, compiled into a PDF.
+Recipes live as HTML files, grouped by topic. A GitHub Action compiles them into one PDF
+(cover, table of contents, a chapter per topic) and uploads it to my website whenever a recipe changes.
+
+## Layout
+
+```
+recipes/
+  breakfast/
+    buttermilk-pancakes.html
+    images/buttermilk-pancakes.jpg
+  desserts/
+  snacks/
+assets/
+  recipe.css        # styling when you open a recipe in a browser
+  book.css          # styling for the PDF
+templates/
+  recipe-template.html
+scripts/
+  build_book.py     # HTML -> PDF
+  deploy.sh         # uploads the PDF to the website
+```
+
+## Adding a recipe
+
+1. Copy `templates/recipe-template.html` into a topic folder, e.g. `recipes/snacks/salsa.html`.
+2. Put its photo in that folder's `images/` subfolder and point the `<img src>` at it.
+3. Commit and push to `main`. The **Build recipe book** action builds the PDF and uploads it.
+
+New topic? Just create a new folder under `recipes/` (e.g. `recipes/main-dishes/`); it becomes a
+chapter named "Main Dishes". Chapters are alphabetical unless you list folder names, one per line,
+in `recipes/order.txt`.
+
+## Building locally
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt     # WeasyPrint also needs Pango: `brew install pango` on macOS
+python scripts/build_book.py        # -> dist/recipe-book.pdf
+```
+
+`--title "..."` changes the cover title; `--html-only` writes just the combined HTML.
+
+## Publishing to the website
+
+The workflow runs on every push to `main` that touches recipes, styles or scripts, and can also be
+run by hand from the Actions tab. The PDF is always attached to the run as an artifact. To also
+upload it, set the repository **variable** `DEPLOY_METHOD` (Settings › Secrets and variables ›
+Actions › Variables) and add the matching **secrets**:
+
+| `DEPLOY_METHOD` | Use when | Secrets |
+|---|---|---|
+| `sftp` | You can SSH into the web server | `DEPLOY_SSH_HOST`, `DEPLOY_SSH_USER`, `DEPLOY_SSH_KEY` (private key), `DEPLOY_REMOTE_PATH`, optional `DEPLOY_SSH_PORT` |
+| `ftp` | Shared hosting with FTP only | `DEPLOY_FTP_HOST`, `DEPLOY_FTP_USER`, `DEPLOY_FTP_PASSWORD`, `DEPLOY_REMOTE_PATH` |
+| `github-pages` | Site is built from another GitHub repo | `DEPLOY_PAGES_REPO` (`owner/name`), `DEPLOY_PAGES_TOKEN` (fine-grained token, Contents: write), `DEPLOY_REMOTE_PATH`, optional `DEPLOY_PAGES_BRANCH` |
+
+`DEPLOY_REMOTE_PATH` is the full destination including the file name, e.g.
+`/var/www/html/recipe-book.pdf` or `files/recipe-book.pdf`.
+
+Optional variable `BOOK_TITLE` sets the cover title.
