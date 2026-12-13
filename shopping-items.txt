@@ -16,6 +16,7 @@ Bananas | Produce | banana, bananas
 Blueberries | Produce | blueberries, blueberry
 Fresh berries (mixed) | Produce | fresh berries, berries
 Raspberries | Produce | raspberries, raspberry
+Strawberries | Produce | strawberries, strawberry
 Fresh pineapple | Produce | pineapple chunks, pineapple
 Navel oranges | Produce | navel oranges, oranges, orange
 Lemons (or lemon juice) | Produce | lemon juice, lemon, lemons
@@ -38,7 +39,7 @@ Squash (butternut or summer) | Produce | squash
 # Dairy, eggs & milk alternatives
 Eggs | Dairy & eggs | egg, eggs
 Liquid egg whites (pasteurized) | Dairy & eggs | egg whites, egg white, liquid egg whites
-Nonfat plain Greek yogurt | Dairy & eggs | greek yogurt
+Plain Greek yogurt | Dairy & eggs | greek yogurt
 Low-fat cottage cheese | Dairy & eggs | cottage cheese
 Unsweetened almond milk | Dairy & eggs | almond milk
 Light cream cheese | Dairy & eggs | light cream cheese, cream cheese
