@@ -13,7 +13,7 @@ Layout rules:
   * Each .html file in a topic folder is one recipe. The <article class="recipe">
     element is used if present, otherwise the whole <body>.
   * Images are resolved relative to the recipe file, so keep photos next to the
-    recipe (e.g. recipes/snacks/images/guacamole.jpg).
+    recipe (e.g. recipes/snacks/images/high-protein-peanut-butter.jpg).
   * The cover background is assets/cover.jpg. Replace it with any portrait photo.
 
 "New" and "Updated" badges come from git history: a recipe whose file was first

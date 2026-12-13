@@ -8,10 +8,13 @@ Recipes live as HTML files, grouped by topic. A GitHub Action compiles them into
 ```
 recipes/
   breakfast/
-    buttermilk-pancakes.html
-    images/buttermilk-pancakes.jpg
-  desserts/
+    banana-cottage-cheese-bread.html
+    images/banana-cottage-cheese-bread.jpg
+  main-dishes/
   snacks/
+  desserts/
+  drinks/
+  order.txt         # chapter order
 assets/
   recipe.css        # styling when you open a recipe in a browser
   book.css          # styling for the PDF
