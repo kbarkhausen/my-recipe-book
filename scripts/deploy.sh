@@ -15,6 +15,11 @@
 #                 Secrets: DEPLOY_FTP_HOST, DEPLOY_FTP_USER, DEPLOY_FTP_PASSWORD,
 #                          DEPLOY_REMOTE_PATH  (e.g. /public_html/recipe-book.pdf)
 #
+#   site-repo     (same as github-pages) Commit the PDF into the GitHub repo your website is
+#                 built from, e.g. a Cloudflare Pages or GitHub Pages site. The host redeploys
+#                 the site by itself after the commit. DEPLOY_SITE_REPO / DEPLOY_SITE_TOKEN /
+#                 DEPLOY_SITE_BRANCH can be used instead of the DEPLOY_PAGES_* names.
+#
 #   github-pages  A site built from another GitHub repo (e.g. you.github.io).
 #                 Secrets: DEPLOY_PAGES_REPO   (owner/name),
 #                          DEPLOY_PAGES_TOKEN  (fine-grained token with Contents: write on that repo),
@@ -73,7 +78,10 @@ EOF
     echo "Uploaded to ftp://$DEPLOY_FTP_HOST$DEPLOY_REMOTE_PATH"
     ;;
 
-  github-pages)
+  github-pages|site-repo)
+    DEPLOY_PAGES_REPO="${DEPLOY_PAGES_REPO:-${DEPLOY_SITE_REPO:-}}"
+    DEPLOY_PAGES_TOKEN="${DEPLOY_PAGES_TOKEN:-${DEPLOY_SITE_TOKEN:-}}"
+    DEPLOY_PAGES_BRANCH="${DEPLOY_PAGES_BRANCH:-${DEPLOY_SITE_BRANCH:-}}"
     need DEPLOY_PAGES_REPO DEPLOY_PAGES_TOKEN DEPLOY_REMOTE_PATH
     workdir="$(mktemp -d)"; trap 'rm -rf "$workdir"' EXIT
     branch_args=()
@@ -120,7 +128,7 @@ HTML
     ;;
 
   *)
-    echo "::error::Unknown DEPLOY_METHOD '$METHOD' (use sftp, ftp, github-pages or cloudflare-pages)" >&2
+    echo "::error::Unknown DEPLOY_METHOD '$METHOD' (use sftp, ftp, site-repo, github-pages or cloudflare-pages)" >&2
     exit 1
     ;;
 esac
