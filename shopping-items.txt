@@ -13,6 +13,7 @@
 
 # Produce
 Bananas | Produce | banana, bananas
+Navel oranges | Produce | navel oranges, oranges, orange
 Lemons (or lemon juice) | Produce | lemon juice, lemon, lemons
 Sweet potatoes | Produce | sweet potato, sweet potatoes
 Onions | Produce | onion, onions
@@ -56,6 +57,8 @@ Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 # Grains & baking
 Steel cut oats | Grains & baking | steel cut oats
 Oat flour | Grains & baking | oat flour
+Almond flour | Grains & baking | almond flour
+Honey | Grains & baking | honey
 Monk fruit sweetener | Grains & baking | monk fruit, monk fruit sweetener, zero-calorie sweetener
 Vanilla extract | Grains & baking | vanilla extract, pure vanilla extract, vanilla
 Vanilla beans | Grains & baking | vanilla bean
