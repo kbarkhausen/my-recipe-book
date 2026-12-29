@@ -13,6 +13,7 @@
 
 # Produce
 Bananas | Produce | banana, bananas
+Sweet red apples | Produce | sweet red apples, apples, apple
 Blueberries | Produce | blueberries, blueberry
 Fresh berries (mixed) | Produce | fresh berries, berries
 Raspberries | Produce | raspberries, raspberry
