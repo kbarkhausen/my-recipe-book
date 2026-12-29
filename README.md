@@ -23,6 +23,8 @@ templates/
 scripts/
   build_book.py     # HTML -> PDF
   deploy.sh         # uploads the PDF to the website
+  fetch_post.py     # Instagram/YouTube link -> caption and transcript
+tests/              # tests for fetch_post.py
 ```
 
 ## Adding a recipe
@@ -55,6 +57,33 @@ The build warns (shown on the Actions run) if a recipe is missing a required par
 New topic? Just create a new folder under `recipes/` (e.g. `recipes/main-dishes/`); it becomes a
 chapter named "Main Dishes". Chapter order comes from `recipes/order.txt` (one folder name per line); folders not listed there
 follow alphabetically.
+
+## Drafting a recipe from an Instagram or YouTube link
+
+```bash
+python scripts/fetch_post.py "https://www.instagram.com/reel/..."   # or a YouTube video/Shorts link
+```
+
+This writes the caption and transcript to `imports/<site>-<id>/source.md` (ignored by git). Add
+`--video` to also save the video, for ingredients that only appear as on-screen text. It uses these
+[Apify](https://apify.com) Actors: `apify/instagram-reel-scraper`, `apify/instagram-scraper` (for
+`/p/` posts), `streamers/youtube-scraper` and `epctex/youtube-video-downloader`. Each run is capped
+at $0.50; change that with `--max-usd`.
+
+**Token:** in Claude cloud sessions, save it in the environment's *Network secrets*, type *Bearer*,
+for `api.apify.com`. On your own computer, set the `APIFY_TOKEN` environment variable. Never commit it.
+
+**From `source.md` to a recipe:** copy the template and follow the steps above, and
+
+- rewrite the recipe in your own words, without references to the creator or lines that only make
+  sense in the video, and drop exaggerated claims;
+- fold tips and variations into the steps, and say in the steps when each ingredient goes in;
+- calculate the macros from the ingredients (USDA values) instead of copying the ones in the post;
+- never guess a missing amount: check the video, or ask;
+- use your own photo or an illustration, not a frame from the video.
+
+Private posts don't work, and Instagram `/share/` links must be opened in a browser first to get the
+full address. Tests: `python -m unittest discover tests`.
 
 ## Fonts
 
