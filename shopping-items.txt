@@ -60,7 +60,7 @@ Boneless, skinless chicken breast | Meat & fish | chicken breast
 
 # Protein & supplements
 Vanilla protein powder (whey) | Protein & supplements | vanilla protein powder, whey protein, vanilla whey protein powder, vanilla whey protein isolate, whey/casein blend, whey isolate, protein powder
-Casein protein powder (chocolate or vanilla) | Protein & supplements | casein protein powder, casein
+Casein protein powder (chocolate or vanilla) | Protein & supplements | casein protein powder, chocolate casein, casein
 PB2 powdered peanut butter | Protein & supplements | pb2, powdered peanut butter
 Maca powder | Protein & supplements | maca
 
@@ -126,6 +126,7 @@ Almonds | Nuts, seeds & dried fruit | almonds, almond
 Chia seeds | Nuts, seeds & dried fruit | chia seeds, chia
 Sesame seeds | Nuts, seeds & dried fruit | sesame seeds
 Walnuts | Nuts, seeds & dried fruit | walnuts
+Hazelnuts | Nuts, seeds & dried fruit | hazelnuts, hazelnut
 Unsweetened coconut flakes | Nuts, seeds & dried fruit | coconut flakes, coconut shavings
 
 # Never on the list
