@@ -22,12 +22,13 @@ Navel oranges | Produce | navel oranges, oranges, orange
 Lemons (or lemon juice) | Produce | lemon juice, lemon, lemons
 Sweet potatoes | Produce | sweet potato, sweet potatoes
 Onions | Produce | onion, onions
-Garlic | Produce | garlic
+Garlic | Produce | garlic cloves, garlic clove, garlic
 Red bell peppers | Produce | red bell pepper, bell pepper
 Mixed peppers | Produce | mixed peppers
 Avocados | Produce | avocado, avocados
 Fresh cilantro | Produce | cilantro
 Fresh mint | Produce | mint
+Fresh parsley | Produce | parsley
 Fresh ginger | Produce | slices of ginger, fresh ginger
 Fresh spinach | Produce | fresh spinach, spinach
 Spring onions | Produce | spring onions, spring onion, green onions, scallions
@@ -46,6 +47,7 @@ Light cream cheese | Dairy & eggs | light cream cheese, cream cheese
 Feta cheese | Dairy & eggs | feta cheese, feta
 Camembert | Dairy & eggs | camembert
 Parmesan | Dairy & eggs | parmesan
+Unsalted butter | Dairy & eggs | unsalted butter
 Cheddar cheese | Dairy & eggs | cheddar cheese, cheddar
 Light mozzarella (shredded) | Dairy & eggs | light mozzarella, mozzarella
 Pecorino Romano | Dairy & eggs | pecorino romano, pecorino
@@ -56,6 +58,7 @@ Bacon | Meat & fish | bacon
 Lean ground beef | Meat & fish | lean ground beef, ground beef
 Chicken thighs (boneless) | Meat & fish | chicken thighs
 Prosciutto crudo | Meat & fish | prosciutto crudo, prosciutto
+Live oysters in the shell | Meat & fish | live oysters, oysters
 Boneless, skinless chicken breast | Meat & fish | chicken breast
 
 # Protein & supplements
@@ -79,6 +82,8 @@ Apple cider vinegar | Canned & jarred | apple cider vinegar
 Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
 Cooking spray | Canned & jarred | cooking spray
 Basil pesto | Canned & jarred | pesto
+Worcestershire sauce | Canned & jarred | worcestershire sauce, worcestershire
+Dry white wine | Canned & jarred | dry white wine, white wine
 Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 
 # Grains & baking
@@ -87,6 +92,7 @@ Oat flour | Grains & baking | oat flour
 Rice paper sheets | Grains & baking | rice paper sheets, rice paper
 Rice | Grains & baking | raw rice, rice
 Sourdough bread | Grains & baking | sourdough bread, sourdough
+Whole-wheat panko | Grains & baking | whole-wheat panko, panko
 Almond flour | Grains & baking | almond flour
 Honey | Grains & baking | honey
 Monk fruit sweetener | Grains & baking | monk fruit, monk fruit sweetener, zero-calorie sweetener, liquid or powdered sweetener
@@ -103,6 +109,7 @@ Instant espresso powder | Grains & baking | instant espresso, espresso powder, e
 
 # Spices & seasonings
 Sea salt | Spices & seasonings | salt, sea salt, fine sea salt
+Coarse salt (or foil) | Spices & seasonings | coarse salt
 Black pepper | Spices & seasonings | black pepper, pepper
 Ground cinnamon (Ceylon) | Spices & seasonings | cinnamon, ground cinnamon, ceylon cinnamon, vietnamese cinnamon powder
 Cinnamon sticks | Spices & seasonings | ceylon cinnamon stick, cinnamon stick, cinnamon sticks
