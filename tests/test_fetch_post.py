@@ -27,10 +27,24 @@ class Links(unittest.TestCase):
         self.assertEqual(fp.parse_link("https://www.instagram.com/p/AbC/")[2], "https://www.instagram.com/p/AbC/")
 
     def test_rejected(self):
-        for link in ("https://www.instagram.com/share/reel/abc", "https://www.instagram.com/somecook/",
+        for link in ("https://www.instagram.com/somecook/",
                      "https://youtube.com/@cook", "https://example.com/reel/abc/", "https://youtu.be/../../x"):
             with self.assertRaises(fp.FetchError):
                 fp.parse_link(link)
+
+
+    def test_share_links_are_resolved(self):
+        for final, expected in (("https://www.instagram.com/reel/AbC/?x=1", "AbC"),
+                                ("https://www.instagram.com/share/abc", None)):
+            answer = mock.MagicMock()
+            answer.__enter__.return_value.geturl.return_value = final
+            with mock.patch("urllib.request.urlopen", return_value=answer) as urlopen:
+                if expected:
+                    self.assertEqual(fp.parse_link("https://www.instagram.com/share/abc")[1], expected)
+                else:
+                    with self.assertRaises(fp.FetchError):
+                        fp.parse_link("https://www.instagram.com/share/abc")
+            self.assertFalse(urlopen.call_args[0][0].has_header("Authorization"))
 
 
 class Fetching(unittest.TestCase):

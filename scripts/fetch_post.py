@@ -43,8 +43,7 @@ def parse_link(link):
 
     if host in ("instagram.com", "instagr.am"):
         if "share" in parts[:1]:
-            raise FetchError("This is an Instagram share link. Open it in a browser and use the "
-                             "instagram.com/reel/... or /p/... address it lands on.")
+            return parse_link(resolve_share("https://www.instagram.com/" + "/".join(parts)))
         for i, part in enumerate(parts[:-1]):
             if part in ("reel", "reels", "p", "tv") and re.fullmatch(r"[\w-]+", parts[i + 1]):
                 kind = "p" if part == "p" else "reel"
@@ -61,6 +60,20 @@ def parse_link(link):
         if video and re.fullmatch(r"[\w-]{11}", video):
             return "youtube", video, f"https://www.youtube.com/watch?v={video}"
     raise FetchError(f"Not an Instagram post/reel or YouTube video link: {link}")
+
+
+def resolve_share(url):
+    """Follow an Instagram share link to the post it stands for (no token is sent)."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url), timeout=30) as response:
+            final = response.geturl()
+    except (urllib.error.URLError, TimeoutError) as err:
+        final = None
+        print(f"Instagram answered: {err}", file=sys.stderr)
+    if not final or "/share/" in final:
+        raise FetchError("Could not open this Instagram share link. Open it in a browser and use the "
+                         "instagram.com/reel/... or /p/... address it lands on.")
+    return final
 
 
 def call(url, payload=None):

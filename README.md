@@ -82,8 +82,7 @@ for `api.apify.com`. On your own computer, set the `APIFY_TOKEN` environment var
 - never guess a missing amount: check the video, or ask;
 - use your own photo or an illustration, not a frame from the video.
 
-Private posts don't work, and Instagram `/share/` links must be opened in a browser first to get the
-full address. Tests: `python -m unittest discover tests`.
+Private posts don't work. Tests: `python -m unittest discover tests`.
 
 ## Fonts
 
