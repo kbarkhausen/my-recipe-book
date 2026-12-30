@@ -37,6 +37,9 @@ Spring onions | Produce | spring onions, spring onion, green onions, scallions
 Fresh figs | Produce | fresh figs, figs
 Rocket (arugula) | Produce | rocket, arugula
 Salad greens | Produce | fresh salad, salad
+Lettuce | Produce | lettuce leaves, lettuce
+Tomatoes | Produce | tomato, tomatoes
+Fresh basil | Produce | basil leaves, fresh basil
 Squash (butternut or summer) | Produce | squash
 
 # Dairy, eggs & milk alternatives
@@ -62,6 +65,7 @@ Chicken thighs (boneless) | Meat & fish | chicken thighs
 Prosciutto crudo | Meat & fish | prosciutto crudo, prosciutto
 Live oysters in the shell | Meat & fish | live oysters, oysters
 Boneless, skinless chicken breast | Meat & fish | chicken breast
+Cooked turkey breast | Meat & fish | cooked turkey breast, turkey breast
 
 # Protein & supplements
 Vanilla protein powder (whey) | Protein & supplements | vanilla protein powder, whey protein, vanilla whey protein powder, vanilla whey protein isolate, whey/casein blend, whey isolate, protein powder
@@ -84,6 +88,7 @@ Apple cider vinegar | Canned & jarred | apple cider vinegar
 Olive oil or avocado oil | Canned & jarred | olive oil, avocado oil
 Cooking spray | Canned & jarred | cooking spray
 Basil pesto | Canned & jarred | pesto
+Dijon mustard | Canned & jarred | dijon mustard
 Worcestershire sauce | Canned & jarred | worcestershire sauce, worcestershire
 Dry white wine | Canned & jarred | dry white wine, white wine
 Sparkling water or club soda | Canned & jarred | sparkling water, club soda
@@ -129,6 +134,7 @@ Onion powder | Spices & seasonings | onion powder
 Chili flakes | Spices & seasonings | chili flakes, red pepper flakes
 Ground cumin | Spices & seasonings | cumin
 Dried oregano | Spices & seasonings | oregano
+Italian seasoning | Spices & seasonings | italian seasoning
 
 # Nuts, seeds & dried fruit
 Almonds | Nuts, seeds & dried fruit | almonds, almond
