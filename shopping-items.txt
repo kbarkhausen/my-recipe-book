@@ -96,6 +96,8 @@ Sparkling water or club soda | Canned & jarred | sparkling water, club soda
 # Grains & baking
 Steel cut oats | Grains & baking | steel cut oats
 Oat flour | Grains & baking | oat flour
+Whole wheat flour | Grains & baking | whole wheat flour
+Yeast (active dry or instant) | Grains & baking | active dry or instant yeast, active dry yeast, instant yeast, yeast
 Rice paper sheets | Grains & baking | rice paper sheets, rice paper
 Rice | Grains & baking | raw rice, rice
 Sourdough bread | Grains & baking | sourdough bread, sourdough
